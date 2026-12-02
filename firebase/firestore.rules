@@ -1,0 +1,17 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Escala de cada empresa: só o dono lê e grava.
+    match /empresas/{uid} {
+      allow read, write: if request.auth != null && request.auth.uid == uid;
+    }
+    // Status da assinatura: o dono só lê. Quem grava é o servidor (firebase-admin).
+    match /perfis/{uid} {
+      allow read: if request.auth != null && request.auth.uid == uid;
+      allow write: if false;
+    }
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}

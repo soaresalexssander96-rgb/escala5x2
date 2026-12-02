@@ -1,0 +1,10 @@
+{
+  "name": "escala5x2",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Simulador de escala 5x2 com login (Firebase) e assinatura (Asaas)",
+  "engines": { "node": ">=20" },
+  "dependencies": {
+    "firebase-admin": "^12.7.0"
+  }
+}
