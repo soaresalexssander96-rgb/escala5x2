@@ -10,10 +10,10 @@ window.APP_CONFIG = {
 
   // Firebase > Configurações do projeto > Seus apps > App da Web > "firebaseConfig"
   FIREBASE: {
-    apiKey: 'COLE-AQUI',
-    authDomain: 'seu-projeto.firebaseapp.com',
-    projectId: 'seu-projeto',
-    appId: 'COLE-AQUI'
+    apiKey: 'AIzaSyCSxrJfs5VerRt5pXvGbX_5WD8gpvi8rV4',
+    authDomain: 'escala5x2-2c575.firebaseapp.com',
+    projectId: 'escala5x2-2c575',
+    appId: '1:199846550958:web:df025664436c00d1e9bc3f'
   },
 
   // Google Ads (opcional). Ex.: 'AW-123456789' e o rótulo da conversão de cadastro.
