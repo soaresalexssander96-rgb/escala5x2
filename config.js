@@ -6,7 +6,10 @@ window.APP_CONFIG = {
   CNPJ: '00.000.000/0000-00',
   CONTATO_EMAIL: 'contato@seudominio.com.br',
   WHATSAPP: '',                              // ex.: '5511999999999' (só números)
-  PRECO: '29,90',                            // preço exibido no site (o valor cobrado vem da variável PRECO_MENSAL na Vercel)
+  // Preços exibidos no site. Mantenha iguais às variáveis da Vercel (PRECO_MENSAL, PRECO_PROMO, PROMO_ATE).
+  PRECO: '97,00',          // preço normal
+  PRECO_PROMO: '29,90',    // preço promocional (deixe '' para não ter promoção)
+  PROMO_ATE: '2026-12-16', // último dia da promoção (ano-mês-dia)
 
   // Firebase > Configurações do projeto > Seus apps > App da Web > "firebaseConfig"
   FIREBASE: {

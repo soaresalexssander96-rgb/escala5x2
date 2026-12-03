@@ -1,6 +1,14 @@
 // POST /api/assinar  — cria (ou reaproveita) a assinatura no Asaas e devolve o link de pagamento.
 const { checkEnv, getUser, getPerfil, setPerfil, asaas, hojeBR } = require('./_lib');
 
+// Até PROMO_ATE (inclusive) cobra PRECO_PROMO; depois, PRECO_MENSAL.
+function precoAtual() {
+  const promo = Number(String(process.env.PRECO_PROMO || '').replace(',', '.'));
+  const ate = process.env.PROMO_ATE || '';
+  if (promo > 0 && ate && hojeBR() <= ate) return promo;
+  return Number(String(process.env.PRECO_MENSAL || '97').replace(',', '.'));
+}
+
 module.exports = async (req, res) => {
   if (req.method !== 'POST') return res.status(405).json({ erro: 'Método não permitido.' });
   try {
@@ -34,7 +42,7 @@ module.exports = async (req, res) => {
       const s = await asaas('/subscriptions', { method: 'POST', body: {
         customer,
         billingType: 'UNDEFINED',              // o cliente escolhe Pix, boleto ou cartão
-        value: Number(process.env.PRECO_MENSAL || 29.9),
+        value: precoAtual(),
         nextDueDate: hojeBR(),
         cycle: 'MONTHLY',
         description: 'Assinatura mensal Escala 5x2',

@@ -55,8 +55,8 @@ Use o projeto que você já tem ou crie um novo em **console.firebase.google.com
 1. Edite o `config.js` (nome da empresa, CNPJ, e-mail, WhatsApp, preço exibido, Firebase).
 2. Crie um repositório no GitHub e envie todos os arquivos desta pasta.
 3. Na **Vercel → Add New → Project**, importe o repositório. Não precisa mudar nada no build.
-4. Em **Settings → Environment Variables**, cadastre as 7 variáveis do `.env.example`:
-   `FIREBASE_PROJECT_ID`, `FIREBASE_CLIENT_EMAIL`, `FIREBASE_PRIVATE_KEY`, `ASAAS_API_KEY`, `ASAAS_BASE_URL`, `ASAAS_WEBHOOK_TOKEN`, `PRECO_MENSAL`
+4. Em **Settings → Environment Variables**, cadastre as 9 variáveis do `.env.example`:
+   `FIREBASE_PROJECT_ID`, `FIREBASE_CLIENT_EMAIL`, `FIREBASE_PRIVATE_KEY`, `ASAAS_API_KEY`, `ASAAS_BASE_URL`, `ASAAS_WEBHOOK_TOKEN`, `PRECO_MENSAL`, `PRECO_PROMO`, `PROMO_ATE`
 5. Clique em **Redeploy** para as variáveis valerem.
 6. Em **Settings → Domains**, conecte seu domínio (ex.: escala5x2.com.br).
 
@@ -80,9 +80,16 @@ Para liberar alguém manualmente (ex.: um cliente que pagou por fora): abra o do
 
 ## Mudar o preço
 
-- `PRECO_MENSAL` na Vercel = valor cobrado (ex.: `29.90`, com ponto).
-- `PRECO` no `config.js` = valor exibido no site (ex.: `29,90`, com vírgula).
-- Mantenha os dois iguais. Quem já assinou continua no preço antigo; para mudar, altere a assinatura no painel do Asaas.
+O preço tem promoção automática: até `PROMO_ATE` o site mostra "de R$ 97,00 por R$ 29,90" e cobra o preço promocional. No dia seguinte passa sozinho a mostrar e cobrar o preço normal.
+
+| Onde | Variável | Exemplo |
+|---|---|---|
+| Vercel (valor cobrado) | `PRECO_MENSAL` | `97.00` |
+| Vercel | `PRECO_PROMO` | `29.90` |
+| Vercel | `PROMO_ATE` | `2026-12-16` |
+| `config.js` (valor exibido) | `PRECO`, `PRECO_PROMO`, `PROMO_ATE` | `'97,00'`, `'29,90'`, `'2026-12-16'` |
+
+Mantenha os dois lados iguais. Na Vercel use ponto (`29.90`); no `config.js`, vírgula (`'29,90'`). Quem assinou na promoção continua pagando o valor promocional, porque a assinatura no Asaas guarda o valor de quando foi criada.
 
 ## Antes de vender
 

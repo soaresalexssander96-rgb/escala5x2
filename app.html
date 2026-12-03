@@ -103,6 +103,8 @@ footer{font-size:14px;color:var(--mute)}
 .ov .box{max-height:calc(100vh - 32px);overflow:auto}
 .ov ul{padding-left:20px;margin:0 0 16px}
 .price{font:600 36px/1 "Space Grotesk",sans-serif;margin:4px 0 12px}.price small{font-size:16px;color:var(--mute)}
+.price s.de{display:block;font-size:16px;color:var(--mute);font-weight:500;margin-bottom:4px}
+.promo{margin:0 0 14px;padding:10px 12px;border-radius:8px;background:var(--zone);color:var(--cobt);font-size:14px;font-weight:600}
 [hidden]{display:none!important}
 @media(max-width:600px){.top{padding:8px 10px}.top .btn{min-height:40px;padding:0 12px;font-size:14px}.top .saved{order:9;flex-basis:100%;min-width:0}#tabs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}#tabs .tab{font-size:14px;padding:0 8px}}
 </style>
@@ -197,7 +199,8 @@ footer{font-size:14px;color:var(--mute)}
 
 <div class="ov" id="ovPay" role="dialog" aria-modal="true" aria-labelledby="payT"><div class="box">
 <h1 id="payT">Libere a escala completa</h1>
-<div class="price">R$ <span data-c="PRECO">29,90</span><small>/mês</small></div>
+<div class="price" data-preco>R$ 97,00<small>/mês</small></div>
+<p class="promo" data-promo-nota hidden></p>
 <ul><li>Escala de 4 semanas com rodízio de domingo</li><li>Relatório pronto para copiar e enviar</li><li>Ajustes ilimitados</li><li>Cancele quando quiser</li></ul>
 <form id="formPay" novalidate>
 <div><label for="pNome">Nome completo ou razão social</label><input id="pNome" autocomplete="name" required></div>

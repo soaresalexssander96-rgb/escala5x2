@@ -65,6 +65,9 @@ table.g{border-collapse:collapse;width:100%;table-layout:fixed;font-size:13px}
 .plan.main{border:2px solid var(--cob)}
 .price{font:600 44px/1 "Space Grotesk",sans-serif;margin:8px 0 2px;white-space:nowrap}
 .price small{font-size:17px;color:var(--mute);font-weight:500}
+.price s.de{display:block;font-size:18px;color:var(--mute);font-weight:500;margin-bottom:4px}
+.promo{margin:8px 0 0;padding:10px 12px;border-radius:8px;background:var(--zone);color:var(--cobt);font-size:14px;font-weight:600}
+.tag{display:inline-block;margin:10px 0 0;padding:6px 12px;border-radius:99px;background:var(--zone);color:var(--cobt);font-size:14px;font-weight:600}
 .plan ul{padding:0;margin:16px 0 20px;list-style:none;flex:1}
 .plan li{padding:8px 0 8px 28px;border-bottom:1px solid var(--line);position:relative}
 .plan li::before{content:"";position:absolute;left:4px;top:15px;width:12px;height:7px;border-left:2.5px solid var(--ok);border-bottom:2.5px solid var(--ok);transform:rotate(-45deg)}
@@ -92,6 +95,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-betw
 <p class="sub">Cadastre seus funcionários e setores. A ferramenta monta a escala com duas folgas por semana, mostra onde vai faltar gente e quanto custa resolver.</p>
 <div class="ctas"><a class="btn pri" href="/app#cadastro">Fazer diagnóstico grátis</a><a class="btn" href="#como">Ver como funciona</a></div>
 <p class="small">Diagnóstico sem cartão. Leva cerca de 10 minutos.</p>
+<p class="tag" data-promo-linha hidden></p>
 </div>
 <div class="pic" aria-label="Exemplo de escala semanal gerada pela ferramenta">
 <div class="sheet">
@@ -148,7 +152,8 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-betw
 </div>
 <div class="plan main">
 <h3>Assinatura</h3>
-<div class="price">R$ <span data-c="PRECO">29,90</span><small>/mês</small></div>
+<div class="price" data-preco>R$ 97,00<small>/mês</small></div>
+<p class="promo" data-promo-nota hidden></p>
 <ul>
 <li>Tudo do diagnóstico</li>
 <li>Escala de 4 semanas com rodízio de domingo</li>

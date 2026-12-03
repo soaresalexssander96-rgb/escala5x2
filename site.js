@@ -13,6 +13,28 @@
       if (C.WHATSAPP) { el.href = 'https://wa.me/' + C.WHATSAPP; el.hidden = false; } else el.hidden = true;
     });
     var y = document.getElementById('ano'); if (y) y.textContent = new Date().getFullYear();
+
+    // Preço com promoção: "de R$ 97,00 por R$ 29,90" até a data, depois só o preço normal.
+    var hoje = new Date(Date.now() - 3 * 3600e3).toISOString().slice(0, 10);
+    var promo = !!(C.PRECO_PROMO && C.PROMO_ATE && hoje <= C.PROMO_ATE);
+    var ate = (C.PROMO_ATE || '').split('-').reverse().slice(0, 2).join('/');
+    window.PROMO_ATIVA = promo;
+    document.querySelectorAll('[data-preco]').forEach(function (el) {
+      el.textContent = '';
+      if (promo) {
+        var de = document.createElement('s'); de.className = 'de'; de.textContent = 'R$ ' + C.PRECO;
+        el.appendChild(de); el.appendChild(document.createTextNode(' R$ ' + C.PRECO_PROMO));
+      } else el.appendChild(document.createTextNode('R$ ' + (C.PRECO || '')));
+      var m = document.createElement('small'); m.textContent = '/mês'; el.appendChild(m);
+    });
+    document.querySelectorAll('[data-promo-nota]').forEach(function (el) {
+      el.hidden = !promo;
+      if (promo) el.textContent = 'Preço de lançamento para quem assinar até ' + ate + '. Quem assinar até lá mantém R$ ' + C.PRECO_PROMO + ' enquanto a assinatura estiver ativa. Depois, R$ ' + C.PRECO + '/mês.';
+    });
+    document.querySelectorAll('[data-promo-linha]').forEach(function (el) {
+      el.hidden = !promo;
+      if (promo) el.textContent = 'Lançamento: de R$ ' + C.PRECO + ' por R$ ' + C.PRECO_PROMO + '/mês até ' + ate + '.';
+    });
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', fill); else fill();
 
