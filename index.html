@@ -94,6 +94,56 @@ tr.cov{opacity:0;transition:opacity .4s}tr.cov.on{opacity:1}
 .bfoot{padding:10px 14px;font-size:13px;color:var(--mute);border-top:1px solid var(--line);min-height:40px;transition:color .3s}
 .bfoot.bad{color:var(--bad);font-weight:600}.bfoot.ok{color:var(--ok);font-weight:600}
 
+
+/* ---------- seção: enviar para a equipe ---------- */
+.story2{position:relative;height:400vh;background:var(--bg)}
+.phone{position:relative;margin:0 auto;height:min(600px,64vh);aspect-ratio:9/18.5;border-radius:42px;background:#0b0d14;padding:11px;box-shadow:0 40px 70px -30px rgba(10,20,60,.55),inset 0 0 0 2px #2a3150}
+.phone::before{content:"";position:absolute;top:18px;left:50%;transform:translateX(-50%);width:34%;height:22px;border-radius:14px;background:#0b0d14;z-index:5}
+.scr{position:relative;width:100%;height:100%;border-radius:32px;overflow:hidden;background:#fff;color:#0b0d14;font:13px/1.35 Inter,system-ui,sans-serif}
+.sv{position:absolute;inset:0;opacity:0;transform:scale(.97);transition:opacity .45s,transform .45s;display:flex;flex-direction:column}
+.sv.on{opacity:1;transform:none}
+.sb{display:flex;justify-content:space-between;padding:12px 22px 6px;font:600 12px Inter,sans-serif}
+/* tela 1: ferramenta */
+.t-top{padding:8px 14px;border-bottom:1px solid #e4e8f3;font:600 15px "Space Grotesk",sans-serif}.t-top i{font-style:normal;color:#1240e0}
+.t-h{padding:12px 14px 6px;font:600 16px "Space Grotesk",sans-serif}
+.mini{margin:0 12px;border:1px solid #e4e8f3;border-radius:10px;overflow:hidden;font-size:10.5px}
+.mini div{display:grid;grid-template-columns:62px repeat(7,1fr);border-top:1px solid #e4e8f3}.mini div:first-child{border:0;background:#eef2ff;font-weight:600}
+.mini span{padding:6px 2px;text-align:center}.mini span:first-child{text-align:left;padding-left:7px}
+.mini .f{background:#fff1de;color:#a35a00;font-weight:600}
+.acts2{display:grid;gap:8px;padding:14px 12px}
+.acts2 b{display:flex;align-items:center;justify-content:center;height:40px;border-radius:10px;border:1px solid #dde2ee;font-weight:600;font-size:13px}
+.acts2 b.pdf{background:#1240e0;color:#fff;border-color:#1240e0}
+.acts2 b.wa{background:#25d366;color:#fff;border-color:#25d366;position:relative}
+.tap{position:absolute;right:22%;top:55%;width:30px;height:30px;border-radius:50%;background:rgba(11,13,20,.35);box-shadow:0 0 0 0 rgba(37,211,102,.6);opacity:0}
+.sv.on .tap{animation:tap 1.6s ease-out infinite .4s}
+@keyframes tap{0%{opacity:0;transform:scale(1.6)}25%{opacity:1;transform:scale(1)}45%{box-shadow:0 0 0 14px rgba(37,211,102,0)}100%{opacity:0}}
+/* tela 2: grupo */
+.wa-h{background:#075e54;color:#fff;padding:10px 14px;display:flex;gap:10px;align-items:center}
+.wa-h .gp{width:32px;height:32px;border-radius:50%;background:#e5ddd5;color:#075e54;display:grid;place-items:center;font-weight:700}
+.wa-h b{display:block;font-size:14px}.wa-h small{opacity:.8;font-size:11px}
+.chat{flex:1;background:#efeae2;padding:10px 8px;display:flex;flex-direction:column;justify-content:flex-end;gap:7px;overflow:hidden}
+@media(max-width:600px){.bub{font-size:10.5px}.wa-h b{font-size:13px}.phone{border-radius:34px;padding:8px}.scr{border-radius:27px}}
+.bub{max-width:86%;padding:6px 9px 14px;border-radius:9px;background:#fff;position:relative;box-shadow:0 1px .5px rgba(0,0,0,.13);font-size:11.5px;opacity:0;transform:translateY(12px);transition:opacity .4s,transform .4s}
+.bub.me{align-self:flex-end;background:#d9fdd3}
+.bub.on{opacity:1;transform:none}
+.bub .who2{display:block;font-weight:600;font-size:11px;margin-bottom:1px}
+.bub .tm{position:absolute;right:7px;bottom:2px;font-size:9.5px;color:#667781}
+.bub .tk{color:#53bdeb}
+.typing{align-self:flex-start;background:#fff;border-radius:9px;padding:8px 10px;display:none;gap:3px}
+.typing.on{display:flex}.typing i{width:6px;height:6px;border-radius:50%;background:#9aa;animation:dot 1s infinite}.typing i:nth-child(2){animation-delay:.15s}.typing i:nth-child(3){animation-delay:.3s}
+@keyframes dot{50%{transform:translateY(-3px);opacity:.5}}
+/* tela 3: tela bloqueada */
+.lock{background:linear-gradient(160deg,#1d2b6b,#4b2f7a 55%,#c4567a);color:#fff;align-items:center}
+.lock .hr{font:300 64px/1 Inter,sans-serif;margin-top:34px;letter-spacing:-2px}
+.lock .dt{font-size:13px;opacity:.9;margin-top:4px}
+.ntf{width:92%;margin-top:12px;background:rgba(255,255,255,.88);color:#0b0d14;border-radius:16px;padding:10px 12px;opacity:0;transform:translateY(-24px);transition:opacity .45s,transform .5s cubic-bezier(.3,1.3,.5,1);backdrop-filter:blur(8px)}
+.ntf.on{opacity:1;transform:none}
+.ntf .ap{display:flex;justify-content:space-between;font-size:10.5px;color:#555;margin-bottom:3px}.ntf .ap b{display:flex;align-items:center;gap:5px;color:#333;font-weight:600}
+.ntf .ap b::before{content:"";width:14px;height:14px;border-radius:4px;background:#25d366}
+.ntf p{margin:0;font-size:12px}.ntf p b{display:block}
+.lock .who3{margin-top:auto;margin-bottom:18px;font-size:11px;opacity:.85;background:rgba(0,0,0,.25);padding:4px 10px;border-radius:99px}
+@media(max-width:860px){.story2 .sgrid{gap:10px}.phone{height:min(500px,calc(100vh - 290px))}}
+
 /* ---------- números ---------- */
 .nums{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line);margin-top:24px;border-radius:12px;overflow:hidden}
 .nums div{background:var(--card);padding:24px}
@@ -244,6 +294,55 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-betw
 </div></div>
 </section>
 
+
+<!-- ---------- história 2: enviar para a equipe ---------- -->
+<section class="story2" id="envio" aria-label="Como a escala chega na equipe">
+<div class="stick"><div class="sgrid">
+<div>
+<div class="steps-t" id="st2">
+<div class="st" data-st="0"><span class="k">Escala pronta</span><h2>Um toque para mandar para a equipe</h2><p>O botão "Enviar no WhatsApp" monta a mensagem com o horário e as folgas de cada pessoa.</p></div>
+<div class="st" data-st="1"><span class="k">No grupo</span><h2>Cada um vê os seus dias de folga</h2><p>As próximas 4 semanas, com as datas. Ninguém mais pergunta "qual é a minha folga?".</p></div>
+<div class="st" data-st="2"><span class="k">Equipe avisada</span><h2>A confirmação chega na hora</h2><p>Sem papel no mural que some e sem ligar para um por um.</p></div>
+<div class="st" data-st="3"><span class="k">No celular de todos</span><h2>A escala aparece até na tela bloqueada</h2><p>E se alguém trocar a folga, você refaz a escala e manda de novo em segundos.</p></div>
+</div>
+<div class="prog" id="pg2" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+</div>
+<div class="phone" aria-hidden="true"><div class="scr">
+ <div class="sv" id="v0">
+  <div class="sb"><span>22:45</span><span>●●● 5G</span></div>
+  <div class="t-top">Escala <i>5x2</i></div>
+  <div class="t-h">Caixa · 14 a 20/12</div>
+  <div class="mini">
+   <div><span>Equipe</span><span>S</span><span>T</span><span>Q</span><span>Q</span><span>S</span><span>S</span><span>D</span></div>
+   <div><span>Ana</span><span class="f">F</span><span>8h</span><span>8h</span><span>8h</span><span>8h</span><span>8h</span><span class="f">F</span></div>
+   <div><span>Bruno</span><span>8h</span><span class="f">F</span><span>8h</span><span>8h</span><span>8h</span><span>8h</span><span class="f">F</span></div>
+   <div><span>Carla</span><span>8h</span><span>8h</span><span class="f">F</span><span>8h</span><span>8h</span><span>8h</span><span class="f">F</span></div>
+   <div><span>Diego</span><span>8h</span><span>8h</span><span class="f">F</span><span class="f">F</span><span>8h</span><span>8h</span><span>8h</span></div>
+  </div>
+  <div class="acts2"><b class="pdf">Imprimir / PDF</b><b>Planilha (Excel)</b><b class="wa">Enviar no WhatsApp<span class="tap"></span></b></div>
+ </div>
+ <div class="sv" id="v1">
+  <div class="sb" style="background:#075e54;color:#fff"><span>22:45</span><span>●●● 5G</span></div>
+  <div class="wa-h"><span class="gp">EQ</span><div><b>Equipe Mercado</b><small>Ana, Bruno, Carla, Diego…</small></div></div>
+  <div class="chat" id="chat">
+   <div class="bub me" data-k="1"><b>Escala Mercado Bom Preço</b> – 14/12 a 10/01<br><br><b>Ana Souza</b> (08:00–17:00)<br>Folgas: Seg 14/12, Dom 20/12, Seg 21/12…<br><br><b>Bruno Lima</b> (08:00–17:00)<br>Folgas: Ter 15/12, Dom 20/12, Qua 23/12…<br><br><b>Carla Dias</b> (08:00–17:00)<br>Folgas: Qua 16/12, Dom 20/12, Qui 24/12…<span class="tm">22:45 <span class="tk">✓✓</span></span></div>
+   <div class="typing" id="typ"><i></i><i></i><i></i></div>
+   <div class="bub" data-k="2"><span class="who2" style="color:#e5484d">Ana</span>Vi minha folga no domingo, obrigada!<span class="tm">22:46</span></div>
+   <div class="bub" data-k="2"><span class="who2" style="color:#1d8a4a">Bruno</span>Fechado, Ter e Dom.<span class="tm">22:46</span></div>
+   <div class="bub" data-k="2"><span class="who2" style="color:#b0621b">Carla</span>Certinho, valeu!<span class="tm">22:47</span></div>
+  </div>
+ </div>
+ <div class="sv lock" id="v2">
+  <div class="sb" style="align-self:stretch"><span></span><span>●●● 5G</span></div>
+  <div class="hr">22:47</div><div class="dt">quarta-feira, 2 de dezembro</div>
+  <div class="ntf" data-k="3"><div class="ap"><b>WhatsApp</b><span>agora</span></div><p><b>Equipe Mercado</b>Você: Escala Mercado Bom Preço – 14/12 a 10/01. Diego Alves (08:00–17:00) Folgas: Qua 16/12, Qui 17/12…</p></div>
+  <div class="ntf" data-k="3" style="transition-delay:.25s"><div class="ap"><b>WhatsApp</b><span>agora</span></div><p><b>Equipe Mercado</b>Carla: Certinho, valeu!</p></div>
+  <span class="who3">Celular do Diego</span>
+ </div>
+</div></div>
+</div></div>
+</section>
+
 <section class="band"><div class="wrap">
 <h2 class="rv">O que a nova lei exige da sua empresa</h2>
 <p class="rv d1" style="color:var(--mute);max-width:70ch;margin:0">A Emenda Constitucional 141/2026 acabou com a escala 6x1. Quem trabalha seis dias por semana passa para cinco, sem corte de salário.</p>
@@ -375,7 +474,7 @@ const linha = (p, cls) => `<tr class="${cls || ''}" data-n="${p.n}"><td><span cl
 wkb.innerHTML = EQ.map(p => linha(p)).join('') + linha(NOVA, 'new') + `<tr class="cov"><td>Na escala</td>${MIN.map((m, d) => `<td data-d="${d}">0/${m}</td>`).join('')}</tr>`;
 const rows = [...wkb.querySelectorAll('tr[data-n]')], cov = wkb.querySelector('tr.cov'), newRow = wkb.querySelector('tr.new');
 const hrs = document.getElementById('hrs'), bfoot = document.getElementById('bfoot');
-const sts = [...document.querySelectorAll('.st')], bars = [...document.querySelectorAll('.prog i')];
+const sts = [...document.querySelectorAll('#mudanca .st')], bars = [...document.querySelectorAll('#mudanca .prog i')];
 let fase = -1;
 function aplicar(f) {
   if (f === fase) return; fase = f;
@@ -422,6 +521,28 @@ for (let i = 0; i < 14; i++) {
 }
 road.innerHTML = g;
 
+
+// ---- história 2: envio pelo WhatsApp
+const st2=[...document.querySelectorAll('#st2 .st')],pg2=[...document.querySelectorAll('#pg2 i')];
+const v=[0,1,2].map(i=>document.getElementById('v'+i)),typ=document.getElementById('typ');
+const bubs=[...document.querySelectorAll('#chat .bub')],ntfs=[...document.querySelectorAll('#v2 .ntf')];
+let fase2=-1,tmr=[];
+function aplicar2(f){
+  if(f===fase2)return;fase2=f;tmr.forEach(clearTimeout);tmr=[];
+  st2.forEach((s,i)=>s.classList.toggle('on',i===f));pg2.forEach((b,i)=>b.classList.toggle('on',i<=f));
+  v.forEach((el,i)=>el.classList.toggle('on',i===(f===0?0:f<3?1:2)));
+  bubs.forEach(b=>b.classList.remove('on'));typ.classList.remove('on');ntfs.forEach(n=>n.classList.remove('on'));
+  if(f>=1){tmr.push(setTimeout(()=>bubs[0].classList.add('on'),reduce?0:150))}
+  if(f===2){
+    if(reduce){bubs.forEach(b=>b.classList.add('on'))}
+    else{tmr.push(setTimeout(()=>typ.classList.add('on'),500));
+      bubs.slice(1).forEach((b,i)=>tmr.push(setTimeout(()=>{if(i===0)typ.classList.remove('on');b.classList.add('on')},1100+i*650)))}
+  }
+  if(f===3)tmr.push(setTimeout(()=>ntfs.forEach(n=>n.classList.add('on')),reduce?0:250));
+}
+aplicar2(0);
+const story2=document.getElementById('envio');
+
 // ---- rolagem: paralaxe, história fixa, faixa
 const layers = [...document.querySelectorAll('#scene .layer')];
 const story = document.getElementById('mudanca');
@@ -434,6 +555,9 @@ function onScroll() {
   const r = story.getBoundingClientRect();
   const p = Math.min(1, Math.max(0, -r.top / (r.height - vh)));
   aplicar(p < .24 ? 0 : p < .5 ? 1 : p < .76 ? 2 : 3);
+  const r2 = story2.getBoundingClientRect();
+  const p2 = Math.min(1, Math.max(0, -r2.top / (r2.height - vh)));
+  aplicar2(p2 < .22 ? 0 : p2 < .48 ? 1 : p2 < .74 ? 2 : 3);
   const c = crew.getBoundingClientRect();
   if (c.top < vh && c.bottom > 0) {
     const q = (vh - c.top) / (vh + c.height);
