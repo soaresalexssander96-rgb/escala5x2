@@ -30,6 +30,7 @@
       } else el.appendChild(document.createTextNode('R$ ' + (C.PRECO || '')));
       var m = document.createElement('small'); m.textContent = '/mês'; el.appendChild(m);
     });
+    document.querySelectorAll('[data-promo-val]').forEach(function (el) { el.textContent = promo ? C.PRECO_PROMO : (C.PRECO || ''); });
     document.querySelectorAll('[data-promo-nota]').forEach(function (el) {
       el.hidden = !promo;
       if (promo) el.textContent = 'Preço de lançamento para quem assinar até ' + ate + '. Quem assinar até lá mantém R$ ' + C.PRECO_PROMO + ' enquanto a assinatura estiver ativa. Depois, R$ ' + C.PRECO + '/mês.';

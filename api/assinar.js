@@ -6,7 +6,7 @@ function precoAtual() {
   const promo = Number(String(process.env.PRECO_PROMO || '').replace(',', '.'));
   const ate = process.env.PROMO_ATE || '';
   if (promo > 0 && ate && hojeBR() <= ate) return promo;
-  return Number(String(process.env.PRECO_MENSAL || '97').replace(',', '.'));
+  return Number(String(process.env.PRECO_MENSAL || '49.90').replace(',', '.'));
 }
 
 module.exports = async (req, res) => {

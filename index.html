@@ -20,6 +20,7 @@
 :root{color-scheme:light dark;--bg:light-dark(#fff,#0a0d18);--ink:light-dark(#0b0d14,#e8ebf5);--mute:light-dark(#5a6178,#9aa3bd);--line:light-dark(#dde2ee,#232a42);--zone:light-dark(#eef2ff,#121933);--cob:#1240e0;--cobt:light-dark(#1240e0,#8ea6ff);--card:light-dark(#fff,#10152a);--bad:light-dark(#c4281c,#ff8a7f);--badz:light-dark(#fdecea,#3a1512);--ok:light-dark(#0f7a43,#6fd69b);--okz:light-dark(#e6f6ee,#0f2a1c);--sun:#ff9f1c}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
 html{scroll-behavior:smooth}
 body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
 h1,h2,h3{font-family:"Space Grotesk",Inter,sans-serif;line-height:1.06;margin:0;text-wrap:balance}
@@ -113,6 +114,16 @@ tr.cov{opacity:0;transition:opacity .4s}tr.cov.on{opacity:1}
 .plans{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;margin-top:20px;align-items:stretch}
 .plan{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:24px;display:flex;flex-direction:column}
 .plan.main{border:2px solid var(--cob)}
+.plan.done{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:16px 24px;align-items:center}
+.dprice{font:600 28px/1 "Space Grotesk",sans-serif;white-space:nowrap}.dprice small{font-size:14px;color:var(--mute);font-weight:500}
+.vs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:22px}
+.vs div{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:22px}
+.vs div.us{border:2px solid var(--cob);position:relative}
+.vs div.us::before{content:"Melhor custo-benefício";position:absolute;top:-12px;left:18px;background:var(--cob);color:#fff;font:600 12px Inter,sans-serif;padding:4px 10px;border-radius:99px}
+.vs h3{margin-bottom:10px}.vs ul{margin:0;padding:0;list-style:none}.vs li{padding:6px 0 6px 24px;position:relative;color:var(--mute);font-size:15px;border-top:1px solid var(--line)}
+.vs li::before{content:"–";position:absolute;left:6px;color:var(--mute)}
+.vs .us li{color:var(--ink)}.vs .us li::before{content:"";left:4px;top:13px;width:10px;height:6px;border-left:2.5px solid var(--ok);border-bottom:2.5px solid var(--ok);transform:rotate(-45deg)}
+.vs .px{font:600 22px "Space Grotesk",sans-serif;margin:0 0 10px;color:var(--ink)}
 .price{font:600 44px/1 "Space Grotesk",sans-serif;margin:8px 0 2px;white-space:nowrap}
 .price small{font-size:17px;color:var(--mute);font-weight:500}
 .price s.de{display:block;font-size:18px;color:var(--mute);font-weight:500;margin-bottom:4px}
@@ -136,7 +147,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-betw
 .rv.in{opacity:1;transform:none}
 .rv.d1{transition-delay:.1s}.rv.d2{transition-delay:.2s}
 
-@media(max-width:860px){.hero{grid-template-columns:minmax(0,1fr)}.plans{grid-template-columns:minmax(0,1fr)}.sgrid{grid-template-columns:minmax(0,1fr);gap:14px}.steps-t{min-height:150px}.st p{font-size:15px}.stick{align-items:start;padding-top:70px}}
+@media(max-width:860px){.vs{grid-template-columns:minmax(0,1fr)}.plan.done{grid-template-columns:minmax(0,1fr)}.hero{grid-template-columns:minmax(0,1fr)}.plans{grid-template-columns:minmax(0,1fr)}.sgrid{grid-template-columns:minmax(0,1fr);gap:14px}.steps-t{min-height:150px}.st p{font-size:15px}.stick{align-items:start;padding-top:70px}}
 @media(max-width:600px){.nums,.steps{grid-template-columns:minmax(0,1fr)}nav .navb{gap:6px}nav .btn.sm{padding:0 12px;font-size:15px}.wk{font-size:11px}.wk col.n{width:78px}.wk td:first-child,.wk th:first-child{padding-left:6px}.av{display:none}.wk th,.wk td{height:36px}.wk th{height:40px}.wk th small{font-size:10px}.st h2{font-size:24px}.steps-t{min-height:170px}.c span{inset:2px 1px;font-size:10px;letter-spacing:-.02em;border-radius:4px}.wk col.n{width:64px}.wk td:first-child,.wk th:first-child{font-size:11px}.lg{display:none}.cal{width:22%}.cal .mh .yr{display:block}}
 @media(min-width:601px){.sh{display:none}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}html{scroll-behavior:auto}}
@@ -255,6 +266,16 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-betw
 <div class="chips rv"><span>Mercados</span><span>Padarias</span><span>Farmácias</span><span>Lojas</span><span>Restaurantes</span><span>Clínicas</span><span>Postos</span><span>Academias</span></div>
 </div></section>
 
+<section class="band"><div class="wrap">
+<h2 class="rv">Três jeitos de resolver a escala 5x2</h2>
+<p class="rv d1" style="color:var(--mute);max-width:70ch;margin:0">Compare o tempo, o risco e o custo de cada caminho.</p>
+<div class="vs">
+<div class="rv"><h3>Planilha na mão</h3><p class="px">Grátis, mas custa horas</p><ul><li>Montar e refazer a cada falta ou troca</li><li>Fácil esquecer domingo, feriado ou a 2ª folga</li><li>Não mostra onde vai faltar gente nem quanto custa</li></ul></div>
+<div class="rv d1"><h3>Consultoria ou escritório</h3><p class="px">Bom, mas caro e lento</p><ul><li>Cobrado por projeto ou por hora</li><li>Depende da agenda de outra pessoa</li><li>Cada mudança na equipe vira um novo pedido</li></ul></div>
+<div class="us rv d2"><h3>Escala 5x2</h3><p class="px">R$ <span data-promo-val>29,90</span>/mês, equipe ilimitada</p><ul><li>Escala pronta em minutos, com datas e feriados</li><li>Mostra onde falta gente e quanto custa resolver</li><li>Refaz na hora quando alguém sai, entra ou troca folga</li><li>PDF para a parede, Excel para o contador e WhatsApp para a equipe</li><li>Garantia de 7 dias</li></ul></div>
+</div>
+</div></section>
+
 <section class="band" id="planos"><div class="wrap">
 <h2 class="rv">Comece grátis. Assine quando precisar da escala completa.</h2>
 <div class="plans">
@@ -263,7 +284,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-betw
 <div class="price">Grátis</div>
 <ul>
 <li>Cadastro da empresa, setores e equipe</li>
-<li>Escala da primeira semana com as datas</li>
+<li>Escala da primeira semana com as datas, para imprimir</li>
 <li>Dias em que falta gente em cada setor</li>
 <li>Alertas da lei (folgas, domingos, jornada)</li>
 </ul>
@@ -274,16 +295,21 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-betw
 <div class="price" data-preco>R$ 97,00<small>/mês</small></div>
 <p class="promo" data-promo-nota hidden></p>
 <ul>
-<li>Tudo do diagnóstico</li>
+<li><strong>Sem limite de funcionários</strong> e de setores</li>
 <li>Escala de 4 semanas com rodízio de domingo e feriados</li>
-<li>Quanto custa fechar a escala: contratar ou pagar horas</li>
-<li>Valor novo da hora e da hora extra de cada pessoa</li>
-<li>Relatório pronto para enviar à equipe ou ao contador</li>
+<li>Horário de entrada e saída de cada pessoa</li>
+<li>Imprimir ou salvar em PDF, planilha do Excel e envio pelo WhatsApp</li>
+<li>Quanto custa fechar a escala e o valor novo da hora</li>
 <li>Dados salvos na sua conta, em qualquer aparelho</li>
 </ul>
 <a class="btn pri" href="/app#cadastro">Começar agora</a>
-<p class="small">Pix, boleto ou cartão. Cancele quando quiser, direto na ferramenta.</p>
+<p class="small">Pix, boleto ou cartão. <strong>Garantia de 7 dias</strong>: não gostou, devolvemos o valor. Cancele quando quiser.</p>
 </div>
+</div>
+<div class="plan done rv" data-if="WHATSAPP">
+<div><h3>Feito para você</h3><p style="margin:4px 0 0;color:var(--mute)">Não tem tempo? Você manda a lista da equipe e nós montamos a escala, conferimos domingos e feriados e entregamos em PDF. Inclui 1 mês de assinatura.</p></div>
+<div class="dprice">R$ <span data-c="SERVICO_PRECO">197,00</span><small> pagamento único</small></div>
+<a class="btn" data-wa href="#">Quero que façam por mim</a>
 </div>
 </div></section>
 

@@ -82,16 +82,20 @@ Para liberar alguém manualmente (ex.: um cliente que pagou por fora): abra o do
 
 ## Mudar o preço
 
-O preço tem promoção automática: até `PROMO_ATE` o site mostra "de R$ 97,00 por R$ 29,90" e cobra o preço promocional. No dia seguinte passa sozinho a mostrar e cobrar o preço normal.
+O preço tem promoção automática: até `PROMO_ATE` o site mostra "de R$ 49,90 por R$ 29,90" e cobra o preço promocional. No dia seguinte passa sozinho a mostrar e cobrar o preço normal.
 
 | Onde | Variável | Exemplo |
 |---|---|---|
-| Vercel (valor cobrado) | `PRECO_MENSAL` | `97.00` |
+| Vercel (valor cobrado) | `PRECO_MENSAL` | `49.90` |
 | Vercel | `PRECO_PROMO` | `29.90` |
 | Vercel | `PROMO_ATE` | `2026-12-16` |
-| `config.js` (valor exibido) | `PRECO`, `PRECO_PROMO`, `PROMO_ATE` | `'97,00'`, `'29,90'`, `'2026-12-16'` |
+| `config.js` (valor exibido) | `PRECO`, `PRECO_PROMO`, `PROMO_ATE` | `'49,90'`, `'29,90'`, `'2026-12-16'` |
 
 Mantenha os dois lados iguais. Na Vercel use ponto (`29.90`); no `config.js`, vírgula (`'29,90'`). Quem assinou na promoção continua pagando o valor promocional, porque a assinatura no Asaas guarda o valor de quando foi criada.
+
+## Oferta "Feito para você"
+
+Aparece na página de vendas só quando `WHATSAPP` está preenchido no `config.js`. O cliente chama você no WhatsApp, você cobra o valor (`SERVICO_PRECO`) por um link de pagamento do Asaas, monta a escala dele na ferramenta e libera 1 mês de assinatura editando o documento dele em `perfis` (`status` = `ativo`, `ativo_ate` = data daqui a 1 mês).
 
 ## Termos, privacidade e cookies
 

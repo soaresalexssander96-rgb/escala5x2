@@ -106,6 +106,24 @@ footer{font-size:14px;color:var(--mute)}
 .price s.de{display:block;font-size:16px;color:var(--mute);font-weight:500;margin-bottom:4px}
 .promo{margin:0 0 14px;padding:10px 12px;border-radius:8px;background:var(--zone);color:var(--cobt);font-size:14px;font-weight:600}
 [hidden]{display:none!important}
+#printArea{display:none}
+@media print{@page{size:A4 landscape;margin:9mm}
+body>*:not(#printArea){display:none!important}
+#printArea{display:block!important;color:#000;font:11px/1.3 Inter,Arial,sans-serif;background:#fff}
+*{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.pw{break-after:page}
+.pw header{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;border-bottom:2px solid #1240e0;padding-bottom:6px;margin-bottom:8px}
+.pw header b{font:600 19px "Space Grotesk",Arial,sans-serif;display:block}.pw header span,.pw .pm{color:#333;font-size:11px}
+.pw table{width:100%;border-collapse:collapse;table-layout:fixed}
+.pw th,.pw td{border:1px solid #9aa;padding:5px 3px;text-align:center;vertical-align:middle}
+.pw th{background:#eef2ff}.pw th small{font-weight:600;color:#a35a00}
+.pw td:first-child,.pw th:first-child{text-align:left;width:20%;padding-left:6px}
+.pw td small{color:#555}
+.pw .off{background:#ffe9cc;font-weight:700;color:#7a4300}
+.pw th.fer{background:#ffd8a8}
+.pw tr.sec td{background:#1240e0;color:#fff;font-weight:700;text-align:left}
+.pw footer{display:flex;justify-content:space-between;gap:12px;margin-top:6px;color:#555;font-size:10px}
+.pw .sig{display:flex;gap:36px;margin-top:30px}.pw .sig span{flex:1;border-top:1px solid #000;padding-top:4px;font-size:10px}}
 .chk{display:flex;gap:10px;align-items:flex-start;font-size:14px;color:var(--ink);margin:2px 0}.chk input{width:22px;height:22px;min-height:0;flex:none;margin-top:1px;accent-color:#1240e0}
 .appfoot{padding:18px max(5vw,16px);font-size:14px;color:var(--mute);border-top:1px solid var(--line);display:flex;flex-wrap:wrap;gap:6px 16px}.appfoot a{color:var(--cobt)}
 .grid th small{display:block;font-weight:500;color:var(--mute);font-size:12px}
@@ -155,7 +173,7 @@ footer{font-size:14px;color:var(--mute)}
 <div class="bar" id="tabs" role="tablist"></div>
 <table class="grid" id="grid"></table>
 <div class="legend"><span><i class="sw" style="background:var(--card)"></i>Trabalha (toque para dar folga)</span><span><i class="sw" style="background:var(--zone)"></i>Folga</span><span><i class="sw" style="background:var(--badz)"></i>Falta gente no setor</span></div>
-<div class="bar" style="margin-top:14px"><button class="btn" id="reauto">Refazer escala automática</button><button class="btn pri" id="copy">Copiar relatório</button><span id="copied" class="note" style="margin:0"></span></div>
+<div class="bar" style="margin-top:14px"><button class="btn pri" id="print">Imprimir / PDF</button><button class="btn" id="csv">Planilha (Excel)</button><button class="btn" id="wa">Enviar no WhatsApp</button><button class="btn" id="copy">Copiar relatório</button><button class="btn" id="reauto">Refazer escala</button><span id="copied" class="note" style="margin:0"></span></div>
 <ul class="alerts" id="alerts"></ul>
 </div></section>
 
@@ -182,6 +200,7 @@ footer{font-size:14px;color:var(--mute)}
 <div><label for="inicio">Início da escala</label><input id="inicio" type="date"></div>
 <div><label for="daily">Horas por dia</label><input id="daily" type="number" step="0.1" min="1" max="12"></div>
 <div><label for="limit">Limite semanal</label><select id="limit"><option value="42">42h (dez/2026)</option><option value="40">40h (dez/2027)</option></select></div>
+<div><label for="interv">Intervalo de almoço (min)</label><input id="interv" type="number" step="5" min="15" max="120"></div>
 <div><label for="enc">Fator de custo de contratar</label><input id="enc" type="number" step="0.1" min="1" max="3"></div>
 </div>
 <p class="note">Fator de custo: quanto um contratado custa em relação ao salário, somando encargos e benefícios. 1,8 é uma estimativa comum. Confirme com seu contador.</p>
@@ -217,7 +236,7 @@ footer{font-size:14px;color:var(--mute)}
 <h1 id="payT">Libere a escala completa</h1>
 <div class="price" data-preco>R$ 97,00<small>/mês</small></div>
 <p class="promo" data-promo-nota hidden></p>
-<ul><li>Escala de 4 semanas com rodízio de domingo</li><li>Relatório pronto para copiar e enviar</li><li>Ajustes ilimitados</li><li>Cancele quando quiser</li></ul>
+<ul><li>Escala de 4 semanas com rodízio de domingo e feriados</li><li>Imprimir ou salvar em PDF, planilha do Excel e envio pelo WhatsApp</li><li>Quanto custa fechar a escala e o valor novo da hora</li><li>Sem limite de funcionários</li><li>Garantia de 7 dias e cancelamento quando quiser</li></ul>
 <form id="formPay" novalidate>
 <div><label for="pNome">Nome completo ou razão social</label><input id="pNome" autocomplete="name" required></div>
 <div><label for="pDoc">CPF ou CNPJ</label><input id="pDoc" inputmode="numeric" required></div>
@@ -400,6 +419,7 @@ function renderForms(){
   document.getElementById('inicio').value=isoD(segunda(S.inicio));
   document.getElementById('limit').value=String(S.limit);
   document.getElementById('enc').value=S.enc;
+  document.getElementById('interv').value=S.interv||60;
   document.getElementById('mode').value=S.mode||'2f';
   document.getElementById('open').innerHTML=D.map((d,i)=>`<button class="day" data-o="${i}" aria-pressed="${!!S.open[i]}">${d}</button>`).join('');
   document.getElementById('secs').innerHTML=S.sectors.map(s=>`<div class="item"><div class="ihead"><div><label>Setor</label><input data-s="${esc(s.id)}" data-f="name" value="${esc(s.name)}"></div><button class="x" data-rs="${esc(s.id)}" aria-label="Remover setor">×</button></div>
@@ -410,6 +430,7 @@ function renderForms(){
    <div><label>Setor</label><select data-e="${esc(e.id)}" data-f="sec"><option value="">—</option>${opt(e.sec)}</select></div>
    <div><label>Salário (R$)</label><input type="number" min="0" step="50" inputmode="decimal" data-e="${esc(e.id)}" data-f="sal" value="${esc(e.sal)}"></div>
    <div><label>Tipo de folga</label><select data-e="${esc(e.id)}" data-f="mode">${[['p','Padrão da empresa'],['2f','2 folgas na semana'],['dom','Domingo + 1 folga']].map(([v,l])=>`<option value="${v}" ${(e.mode||'p')===v?'selected':''}>${l}</option>`).join('')}</select></div>
+   <div><label>Entrada</label><input type="time" data-e="${esc(e.id)}" data-f="ent" value="${esc(e.ent||'08:00')}"></div>
    <div><label>Folga fixa</label><select data-e="${esc(e.id)}" data-f="fix"><option value="-1">Automática</option>${D.map((d,i)=>`<option value="${i}" ${+e.fix===i?'selected':''}>${d}</option>`).join('')}</select></div></div></div>`).join('')||'<p class="note">Nenhum colaborador ainda.</p>';
 }
 
@@ -430,6 +451,9 @@ document.addEventListener('click',ev=>{
   if(t.id==='reauto'){upd(true);return}
   if(t.id==='sample'){S=sample();W=0;renderForms();upd();return}
   if(t.id==='clear'){S={empresa:'',inicio:'2026-12-14',mode:'2f',open:[1,1,1,1,1,1,1],daily:8,limit:42,enc:1.8,sectors:[],emps:[],ov:{}};W=0;renderForms();upd();return}
+  if(t.id==='print'){doPrint();return}
+  if(t.id==='csv'){if(!window.PRO){if(window.paywall)window.paywall();return}doCSV();return}
+  if(t.id==='wa'){if(!window.PRO){if(window.paywall)window.paywall();return}doWA();return}
   if(t.id==='copy'){
     if(!window.PRO){if(window.paywall)window.paywall();return}
     const {weeks,A}=window._last,lines=[`Escala 5x2 – ${S.empresa||'Minha empresa'} (semana de ${semLabel(0)})`,''];
@@ -446,6 +470,7 @@ document.addEventListener('input',ev=>{
   if(t.id==='emp'){S.empresa=t.value;save();return}
   if(t.id==='daily'){S.daily=Math.max(1,+t.value||8);upd();return}
   if(t.id==='enc'){S.enc=Math.max(1,+t.value||1.8);upd();return}
+  if(t.id==='interv'){S.interv=Math.min(120,Math.max(15,+t.value||60));save();return}
   if(t.dataset.s){const s=S.sectors.find(x=>x.id===t.dataset.s);if(!s)return;
     if(t.dataset.m!==undefined)s.min[+t.dataset.m]=Math.max(0,+t.value||0);else{s.name=t.value;document.querySelectorAll(`option[value="${CSS.escape(s.id)}"]`).forEach(o=>o.textContent=s.name)}
     upd(t.dataset.m!==undefined);return}
@@ -454,6 +479,43 @@ document.addEventListener('input',ev=>{
 });
 document.addEventListener('keydown',ev=>{if(ev.key==='Enter'&&ev.target.matches&&ev.target.matches('.kpi[data-pay]')&&window.paywall)window.paywall()});
 document.addEventListener('change',ev=>{if(ev.target.id==='inicio'){S.inicio=ev.target.value||'2026-12-14';W=0;upd(true);return}if(ev.target.id==='limit'){S.limit=+ev.target.value;upd()}if(ev.target.id==='mode'){S.mode=ev.target.value;upd(true)}});
+const toMin=t=>{const m=/^(\d{1,2}):(\d{2})$/.exec(t||'');return m?(+m[1])*60+(+m[2]):480};
+const fmtMin=m=>{m=((Math.round(m)%1440)+1440)%1440;return String(Math.floor(m/60)).padStart(2,'0')+':'+String(m%60).padStart(2,'0')};
+const intervalo=()=>S.daily>6?(+S.interv||60):S.daily>4?15:0;
+const turno=e=>{const a=toMin(e.ent||'08:00');return fmtMin(a)+'–'+fmtMin(a+S.daily*60+intervalo())};
+const offDe=(w,e)=>(window._last.weeks[w][e.id]||new Set());
+function doPrint(){
+  const n=window.PRO?4:1,site=location.host||'minhaescala5x2.vercel.app';let h='';
+  for(let w=0;w<n;w++){
+    h+=`<section class="pw"><header><div><b>${esc(S.empresa||'Escala de trabalho')}</b><span>Escala 5x2 · semana de ${semLabel(w)}</span></div><div class="pm">Jornada de ${S.limit}h por semana · ${hfmt(S.daily)} por dia · intervalo de ${intervalo()} min</div></header>
+    <table><thead><tr><th>Colaborador</th>${D.map((d,i)=>{const x=dia(w,i),f=feriado(x);return `<th class="${f?'fer':''}">${d} ${ddmm(x)}${f?'<br><small>'+esc(f)+'</small>':''}</th>`}).join('')}</tr></thead><tbody>`;
+    S.sectors.forEach(sec=>{const es=S.emps.filter(e=>e.sec===sec.id);if(!es.length)return;
+      h+=`<tr class="sec"><td colspan="8">${esc(sec.name)}</td></tr>`;
+      es.forEach(e=>{h+=`<tr><td><b>${esc(e.name||'Sem nome')}</b><br><small>${esc(e.role||'')}</small></td>`+D.map((_,d)=>{if(!S.open[d])return '<td class="off">Fechado</td>';return offDe(w,e).has(d)?'<td class="off">FOLGA</td>':`<td>${turno(e)}</td>`}).join('')+'</tr>'});
+    });
+    h+=`</tbody></table><footer><span>Gerada em ${new Date().toLocaleDateString('pt-BR')}${window.PRO?'':' · versão gratuita (1ª semana). As 4 semanas ficam disponíveis na assinatura.'}</span><span>${esc(site)}</span></footer><div class="sig"><span>Responsável</span><span>Ciência do colaborador</span><span>Data</span></div></section>`;
+  }
+  let a=document.getElementById('printArea');if(!a){a=document.createElement('div');a.id='printArea';document.body.appendChild(a)}
+  a.innerHTML=h;window.print();
+}
+function nomeArq(ext){return 'escala-'+((S.empresa||'empresa').normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-zA-Z0-9]+/g,'-').toLowerCase())+'-'+isoD(dia(0,0))+'.'+ext}
+function doCSV(){
+  const q=v=>'"'+String(v??'').replace(/"/g,'""')+'"',L=[['Setor','Colaborador','Cargo','Data','Dia','Situação','Entrada','Saída','Feriado'].map(q).join(';')];
+  for(let w=0;w<4;w++)S.sectors.forEach(sec=>S.emps.filter(e=>e.sec===sec.id).forEach(e=>D.forEach((dd,d)=>{
+    const x=dia(w,d),off=!S.open[d]||offDe(w,e).has(d),tt=turno(e).split('–');
+    L.push([sec.name,e.name,e.role,x.toLocaleDateString('pt-BR',{timeZone:'UTC'}),dd,!S.open[d]?'Fechado':off?'Folga':'Trabalho',off?'':tt[0],off?'':tt[1],feriado(x)].map(q).join(';'));
+  })));
+  const b=new Blob(['\ufeff'+L.join('\r\n')],{type:'text/csv;charset=utf-8'}),a=document.createElement('a');
+  a.href=URL.createObjectURL(b);a.download=nomeArq('csv');document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},500);
+  document.getElementById('copied').textContent='Planilha baixada. Abre direto no Excel ou no Google Planilhas.';
+}
+function doWA(){
+  const ini=dia(0,0),fim=dia(3,6),L=[`*Escala ${S.empresa||''}* – ${ddmm(ini)} a ${ddmm(fim)}`.replace('  ',' '),''];
+  S.emps.forEach(e=>{const fs=[];for(let w=0;w<4;w++)[...offDe(w,e)].sort().forEach(d=>fs.push(D[d]+' '+ddmm(dia(w,d))));
+    L.push(`*${e.name||'Sem nome'}* (${turno(e)})`,'Folgas: '+(fs.join(', ')||'—'),'')});
+  L.push('Dúvidas, fale com o responsável.');
+  window.open('https://wa.me/?text='+encodeURIComponent(L.join('\n')),'_blank','noopener');
+}
 renderForms();render();
 window.ESC={get:()=>S,set:v=>{if(v&&v.sectors){S=v;S.ov=S.ov||{};S.mode=S.mode||'2f';S.inicio=S.inicio||'2026-12-14';W=0;renderForms();render()}},refresh:()=>{if(!window.PRO)W=0;render()}};
 }
