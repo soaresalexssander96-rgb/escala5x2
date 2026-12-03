@@ -120,7 +120,7 @@ footer{font-size:14px;color:var(--mute)}
 .lkov p{margin:0;color:var(--ink);max-width:46ch;font-size:15px}
 .kpi.lock{cursor:pointer}.kpi.lock b{color:var(--cobt)}
 .vnote{font-size:13px;color:var(--mute);margin:6px 0 0}
-@media(max-width:600px){.top{padding:8px 10px}.top .btn{min-height:40px;padding:0 12px;font-size:14px}.top .saved{order:9;flex-basis:100%;min-width:0}#tabs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}#tabs .tab{font-size:14px;padding:0 8px}}
+@media(max-width:600px){.top{padding:8px 10px;position:static;flex-wrap:nowrap}.top .acts{flex-wrap:nowrap;gap:6px}.top .btn{min-height:40px;padding:0 10px;font-size:14px}.top .pill{font-size:12px;padding:3px 8px}.top .saved{position:absolute;left:10px;top:36px;font-size:11px;min-width:0}.top{position:relative}.top .logo{font-size:16px}#hours th:nth-child(3),#hours td:nth-child(3){display:none}#hours{font-size:12.5px}#hours th.n{white-space:normal;vertical-align:bottom}#hours td,#hours th{padding:8px 3px}#hours td:first-child{max-width:96px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}#hours tfoot td{white-space:normal;max-width:none;overflow:visible}#tabs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}#tabs .tab{font-size:14px;padding:0 8px}}
 </style>
 </head>
 <body>
@@ -368,7 +368,7 @@ function render(){
         return `<td class="${d===6?'dom':''}"><button class="cell ${o?'off':''}" data-e="${esc(e.id)}" data-d="${d}" aria-label="${esc(e.name)} ${D[d]}: ${o?'folga':'trabalha'}">${o?'Folga':hfmt(S.daily)}</button></td>`;
       }).join('')+'</tr>';
     });
-    h+=`<tr class="cov"><td class="nm"><small>Na escala / mínimo</small></td>`+A.cov[W][si].map((c,d)=>S.open[d]?`<td class="${c.gap?'gap':'okc'}">${c.wk}/${c.mn}</td>`:'<td>—</td>').join('')+'</tr>';
+    h+=`<tr class="cov"><td class="nm"><small>Cobertura</small></td>`+A.cov[W][si].map((c,d)=>S.open[d]?`<td class="${c.gap?'gap':'okc'}">${c.wk}/${c.mn}</td>`:'<td>—</td>').join('')+'</tr>';
   });
   if(!S.sectors.length)h+=`<tr><td colspan="8" style="padding:20px">Cadastre um setor e colaboradores abaixo para montar a escala.</td></tr>`;
   document.getElementById('grid').innerHTML=h+'</tbody>';

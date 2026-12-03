@@ -44,7 +44,7 @@ nav{position:sticky;top:0;z-index:10;display:flex;justify-content:space-between;
 .scene svg{position:absolute;inset:0;width:100%;height:100%}
 .layer{will-change:transform}
 .cal{position:absolute;right:4%;top:6%;width:24%;min-width:86px;background:#fff;border-radius:10px;box-shadow:0 12px 24px -10px rgba(0,0,0,.45);overflow:hidden;color:#0b0d14;text-align:center;perspective:400px;z-index:2}
-.cal .mh{background:#e5484d;color:#fff;font:600 clamp(10px,1.3vw,13px)/1 Inter,sans-serif;padding:7px 0;letter-spacing:.02em}
+.cal .mh .yr{display:inline}.cal .mh{background:#e5484d;color:#fff;font:600 clamp(10px,1.3vw,13px)/1 Inter,sans-serif;padding:7px 0;letter-spacing:.02em}
 .cal .num{font:600 clamp(34px,5.2vw,58px)/1 "Space Grotesk",sans-serif;padding:8px 0 2px;transform-origin:top;display:block}
 .cal .num.flip{animation:flip .28s ease-in}
 @keyframes flip{0%{transform:rotateX(0);opacity:1}60%{transform:rotateX(-80deg);opacity:.2}100%{transform:rotateX(0);opacity:1}}
@@ -121,7 +121,8 @@ tr.cov{opacity:0;transition:opacity .4s}tr.cov.on{opacity:1}
 .plan li{padding:8px 0 8px 28px;border-bottom:1px solid var(--line);position:relative}
 .plan li::before{content:"";position:absolute;left:4px;top:15px;width:12px;height:7px;border-left:2.5px solid var(--ok);border-bottom:2.5px solid var(--ok);transform:rotate(-45deg)}
 details{border-bottom:1px solid var(--line);padding:16px 0}
-summary{cursor:pointer;font-weight:600;font-size:17px;min-height:28px}
+summary{cursor:pointer;font-weight:600;font-size:17px;min-height:44px;display:flex;align-items:center;gap:8px;list-style-position:inside}
+details{padding:6px 0}
 details p{margin:10px 0 0;color:var(--mute);max-width:70ch}
 .cta-end{background:var(--cob);color:#fff;text-align:center;position:relative;overflow:hidden}
 .cta-end p{opacity:.9;margin:10px auto 22px;max-width:52ch}
@@ -136,12 +137,13 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-betw
 .rv.d1{transition-delay:.1s}.rv.d2{transition-delay:.2s}
 
 @media(max-width:860px){.hero{grid-template-columns:minmax(0,1fr)}.plans{grid-template-columns:minmax(0,1fr)}.sgrid{grid-template-columns:minmax(0,1fr);gap:14px}.steps-t{min-height:150px}.st p{font-size:15px}.stick{align-items:start;padding-top:70px}}
-@media(max-width:600px){.nums,.steps{grid-template-columns:minmax(0,1fr)}nav .btn.ghost{display:none}.wk{font-size:11px}.wk col.n{width:78px}.wk td:first-child,.wk th:first-child{padding-left:6px}.av{display:none}.wk th,.wk td{height:36px}.wk th{height:40px}.wk th small{font-size:10px}.st h2{font-size:24px}.steps-t{min-height:170px}}
+@media(max-width:600px){.nums,.steps{grid-template-columns:minmax(0,1fr)}nav .navb{gap:6px}nav .btn.sm{padding:0 12px;font-size:15px}.wk{font-size:11px}.wk col.n{width:78px}.wk td:first-child,.wk th:first-child{padding-left:6px}.av{display:none}.wk th,.wk td{height:36px}.wk th{height:40px}.wk th small{font-size:10px}.st h2{font-size:24px}.steps-t{min-height:170px}.c span{inset:2px 1px;font-size:10px;letter-spacing:-.02em;border-radius:4px}.wk col.n{width:64px}.wk td:first-child,.wk th:first-child{font-size:11px}.lg{display:none}.cal{width:22%}.cal .mh .yr{display:block}}
+@media(min-width:601px){.sh{display:none}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}html{scroll-behavior:auto}}
 </style>
 </head>
 <body>
-<nav><a class="logo" href="/">Escala <i>5x2</i></a><div class="ctas"><a class="btn sm ghost" href="/app">Entrar</a><a class="btn sm pri" href="/app#cadastro">Diagnóstico grátis</a></div></nav>
+<nav><a class="logo" href="/">Escala <i>5x2</i></a><div class="ctas navb"><a class="btn sm ghost" href="/app">Entrar</a><a class="btn sm pri" href="/app#cadastro"><span class="lg">Diagnóstico grátis</span><span class="sh">Testar grátis</span></a></div></nav>
 
 <header class="band" id="topo"><div class="wrap hero">
 <div class="rv in">
@@ -205,7 +207,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-betw
 <!-- chão -->
 <rect x="0" y="390" width="600" height="50" fill="#0b2db8"/>
 </svg>
-<div class="cal" aria-hidden="true"><div class="mh">DEZEMBRO 2026</div><span class="num" id="calNum">16</span><div class="dl" id="calTxt">nova escala</div></div>
+<div class="cal" aria-hidden="true"><div class="mh">DEZEMBRO <span class="yr">2026</span></div><span class="num" id="calNum">16</span><div class="dl" id="calTxt">nova escala</div></div>
 </div>
 </div></header>
 
@@ -340,10 +342,10 @@ const EQ = [
   { n: 'Diego', c: '#1240e0', a: [4], b: [4, 5] },
   { n: 'Elaine', c: '#8a4fff', a: [5], b: [5, 6] }
 ];
-const NOVA = { n: 'Nova pessoa', c: '#0f7a43', b: [1, 2] };
+const NOVA = { n: 'Nova pessoa', s: '+ Nova', c: '#0f7a43', b: [1, 2] };
 const MIN = [3, 3, 3, 3, 3, 4, 2];
 const wkb = document.getElementById('wkb');
-const linha = (p, cls) => `<tr class="${cls || ''}" data-n="${p.n}"><td><span class="who"><span class="av" style="background:${p.c}">${p.n[0]}</span>${p.n}</span></td>${[0,1,2,3,4,5,6].map(d => `<td class="c" data-d="${d}"><span>7h20</span></td>`).join('')}</tr>`;
+const linha = (p, cls) => `<tr class="${cls || ''}" data-n="${p.n}"><td><span class="who"><span class="av" style="background:${p.c}">${p.n[0]}</span>${p.s ? `<span class="lg">${p.n}</span><span class="sh">${p.s}</span>` : p.n}</span></td>${[0,1,2,3,4,5,6].map(d => `<td class="c" data-d="${d}"><span>7h20</span></td>`).join('')}</tr>`;
 wkb.innerHTML = EQ.map(p => linha(p)).join('') + linha(NOVA, 'new') + `<tr class="cov"><td>Na escala</td>${MIN.map((m, d) => `<td data-d="${d}">0/${m}</td>`).join('')}</tr>`;
 const rows = [...wkb.querySelectorAll('tr[data-n]')], cov = wkb.querySelector('tr.cov'), newRow = wkb.querySelector('tr.new');
 const hrs = document.getElementById('hrs'), bfoot = document.getElementById('bfoot');

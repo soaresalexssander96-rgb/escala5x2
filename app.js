@@ -101,7 +101,7 @@
     if (ativo && prof.status === 'cancelado') { pill.textContent = 'Acesso até ' + dataBR(prof.ativo_ate); pill.className = 'pill'; }
     else if (ativo) { pill.textContent = 'Assinante'; pill.className = 'pill okp'; }
     else if (prof.status === 'inadimplente') { pill.textContent = 'Pagamento pendente'; pill.className = 'pill warn'; }
-    else { pill.textContent = 'Diagnóstico grátis'; pill.className = 'pill'; }
+    else { pill.textContent = 'Plano grátis'; pill.className = 'pill'; }
     show($('bAssinar'), !ativo);
     show($('bPaguei'), !ativo && !!prof.asaas_subscription);
     show($('bCancelar'), ativo && prof.status === 'ativo' && !!prof.asaas_subscription);
