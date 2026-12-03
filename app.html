@@ -106,6 +106,8 @@ footer{font-size:14px;color:var(--mute)}
 .price s.de{display:block;font-size:16px;color:var(--mute);font-weight:500;margin-bottom:4px}
 .promo{margin:0 0 14px;padding:10px 12px;border-radius:8px;background:var(--zone);color:var(--cobt);font-size:14px;font-weight:600}
 [hidden]{display:none!important}
+.chk{display:flex;gap:10px;align-items:flex-start;font-size:14px;color:var(--ink);margin:2px 0}.chk input{width:22px;height:22px;min-height:0;flex:none;margin-top:1px;accent-color:#1240e0}
+.appfoot{padding:18px max(5vw,16px);font-size:14px;color:var(--mute);border-top:1px solid var(--line);display:flex;flex-wrap:wrap;gap:6px 16px}.appfoot a{color:var(--cobt)}
 .grid th small{display:block;font-weight:500;color:var(--mute);font-size:12px}
 .grid th.fer{background:light-dark(#fff4e5,#3a2a10)}.grid th.fer small{color:light-dark(#a35a00,#ffb366);font-weight:600}
 .grid th.pre small{opacity:.7}
@@ -133,6 +135,7 @@ footer{font-size:14px;color:var(--mute)}
 <form id="formAuth" novalidate>
 <div><label for="aEmail">E-mail</label><input id="aEmail" type="email" autocomplete="email" required></div>
 <div id="wPass"><label for="aPass">Senha</label><input id="aPass" type="password" autocomplete="current-password" minlength="6" required></div>
+<label class="chk" id="wTerms" hidden><input type="checkbox" id="aTerms"> <span>Li e aceito os <a href="/termos" target="_blank">Termos de Uso</a> e a <a href="/privacidade" target="_blank">Política de Privacidade</a>.</span></label>
 <div id="aMsg" class="msg" hidden></div>
 <button class="btn pri" id="aBtn" type="submit">Entrar</button>
 </form>
@@ -226,6 +229,15 @@ footer{font-size:14px;color:var(--mute)}
 <p class="note">O pagamento é feito na página segura do Asaas, por Pix, boleto ou cartão. A liberação é automática após a confirmação.</p>
 </div></div>
 
+<div class="ov" id="ovTermos" role="dialog" aria-modal="true" aria-labelledby="terT"><div class="box">
+<h1 id="terT">Termos de Uso e Privacidade</h1>
+<p>Para continuar usando a ferramenta, leia e aceite os documentos abaixo. Eles explicam como funciona o serviço, a assinatura, o cancelamento e como tratamos os seus dados e os da sua equipe.</p>
+<p><a href="/termos" target="_blank">Ler os Termos de Uso</a> · <a href="/privacidade" target="_blank">Ler a Política de Privacidade</a></p>
+<label class="chk"><input type="checkbox" id="tChk"> <span>Li e aceito os Termos de Uso e a Política de Privacidade.</span></label>
+<div id="tMsg" class="msg" hidden></div>
+<div style="display:grid;gap:10px;margin-top:12px"><button class="btn pri" id="tOk">Aceitar e continuar</button><button class="btn" id="tSair" type="button">Sair</button></div>
+</div></div>
+
 <div class="ov" id="ovCancel" role="dialog" aria-modal="true" aria-labelledby="canT"><div class="box">
 <h1 id="canT">Cancelar assinatura?</h1>
 <p id="canTxt">As próximas cobranças serão canceladas. Você continua com acesso até o fim do período já pago.</p>
@@ -233,6 +245,7 @@ footer{font-size:14px;color:var(--mute)}
 <div style="display:grid;gap:10px"><button class="btn" id="cSim" style="color:var(--bad)">Sim, cancelar</button><button class="btn pri" type="button" data-close>Manter assinatura</button></div>
 </div></div>
 
+<footer class="appfoot"><a href="/termos">Termos de Uso</a><a href="/privacidade">Privacidade</a><a href="#" data-cookies>Cookies</a><span data-if="CONTATO_EMAIL"><a data-mail href="#">contato</a></span><span>Simulação. Não é consultoria jurídica nem contábil.</span></footer>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>

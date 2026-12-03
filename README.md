@@ -6,7 +6,9 @@ O que tem aqui:
 |---|---|
 | `index.html` | Página de vendas (destino dos anúncios do Google) |
 | `app.html` + `app.js` | A ferramenta com login, salvamento na conta e bloqueio para não assinantes |
-| `privacidade.html` | Política de privacidade (o Google Ads exige uma) |
+| `privacidade.html` | Política de Privacidade (LGPD, cookies, direitos) |
+| `termos.html` | Termos de Uso (assinatura, cancelamento, arrependimento de 7 dias) |
+| `api/aceite.js` | Registra o aceite dos termos (data, versão, IP) no perfil do cliente |
 | `config.js` | **Configurações públicas que você edita** (preço exibido, contato, Firebase, Google Ads) |
 | `site.js` | Preenche textos do config e carrega o Google Ads |
 | `api/assinar.js` | Cria a assinatura no Asaas e devolve o link de pagamento |
@@ -90,6 +92,12 @@ O preço tem promoção automática: até `PROMO_ATE` o site mostra "de R$ 97,00
 | `config.js` (valor exibido) | `PRECO`, `PRECO_PROMO`, `PROMO_ATE` | `'97,00'`, `'29,90'`, `'2026-12-16'` |
 
 Mantenha os dois lados iguais. Na Vercel use ponto (`29.90`); no `config.js`, vírgula (`'29,90'`). Quem assinou na promoção continua pagando o valor promocional, porque a assinatura no Asaas guarda o valor de quando foi criada.
+
+## Termos, privacidade e cookies
+
+- O cadastro só é concluído com a caixa "Li e aceito" marcada. O aceite fica gravado em `perfis/{uid}.aceite_termos`, com data, versão, IP e navegador.
+- Se você mudar os Termos ou a Privacidade, troque `TERMOS_VERSAO` no `config.js` para a data nova: todo mundo terá que aceitar de novo ao entrar.
+- O aviso de cookies aparece na primeira visita. O Google Ads só é carregado se a pessoa clicar em "Aceitar todos".
 
 ## Antes de vender
 

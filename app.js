@@ -8,7 +8,8 @@
   const dataBR = d => d ? d.split('-').reverse().join('/') : '';
 
   window.PRO = false;
-  let auth = null, fs = null, user = null, prof = null, timer = null, mode = 'login';
+  let auth = null, fs = null, user = null, prof = null, timer = null, mode = 'login', aceiteAgora = false;
+  const VERSAO = C.TERMOS_VERSAO || '2026-12-02';
 
   const F = C.FIREBASE || {};
   if (!window.firebase || !F.apiKey || F.apiKey === 'COLE-AQUI') {
@@ -28,7 +29,7 @@
                 signup: ['Criar conta grátis', 'Faça o diagnóstico da sua escala 5x2. Não precisa de cartão.', 'Criar conta', 'Já tenho conta'],
                 forgot: ['Recuperar senha', 'Enviaremos um link para você criar uma nova senha.', 'Enviar link', 'Voltar para o login'] }[m];
     $('aTitle').textContent = t[0]; $('aSub').textContent = t[1]; $('aBtn').textContent = t[2]; $('lSwap').textContent = t[3];
-    show($('wPass'), m !== 'forgot'); show($('lForgot'), m === 'login');
+    show($('wPass'), m !== 'forgot'); show($('lForgot'), m === 'login'); show($('wTerms'), m === 'signup');
     $('aPass').autocomplete = m === 'signup' ? 'new-password' : 'current-password';
     msg($('aMsg'), '');
   }
@@ -53,11 +54,13 @@
     const email = $('aEmail').value.trim(), pass = $('aPass').value;
     if (!/^\S+@\S+\.\S+$/.test(email)) return msg($('aMsg'), 'Digite um e-mail válido.', true);
     if (mode !== 'forgot' && pass.length < 6) return msg($('aMsg'), 'A senha precisa ter pelo menos 6 caracteres.', true);
+    if (mode === 'signup' && !$('aTerms').checked) return msg($('aMsg'), 'Para criar a conta, marque que leu e aceita os Termos de Uso e a Política de Privacidade.', true);
     $('aBtn').disabled = true; msg($('aMsg'), 'Aguarde...');
     try {
       if (mode === 'login') {
         await auth.signInWithEmailAndPassword(email, pass);
       } else if (mode === 'signup') {
+        aceiteAgora = true;
         const cred = await auth.createUserWithEmailAndPassword(email, pass);
         window.gtagConv(C.GOOGLE_ADS_CONVERSAO_CADASTRO);
         try { await cred.user.sendEmailVerification({ url: location.origin + '/app' }); } catch (e) {}
@@ -75,6 +78,7 @@
     user = u || null;
     if (!user) { show($('auth'), true); show($('tool'), false); show($('acts'), false); return; }
     show($('auth'), false); show($('tool'), true); show($('acts'), true);
+    if (aceiteAgora) { aceiteAgora = false; try { await api('/api/aceite', { versao: VERSAO }); } catch (e) {} }
     await carregarPerfil();
     try {
       const d = await fs.collection('empresas').doc(user.uid).get();
@@ -88,6 +92,9 @@
     let data = null;
     try { const d = await fs.collection('perfis').doc(user.uid).get(); data = d.exists ? d.data() : null; } catch (e) {}
     prof = data || { status: 'gratis' };
+    const ac = prof.aceite_termos;
+    if (!ac || ac.versao !== VERSAO) { $('tChk').checked = false; msg($('tMsg'), ''); abrir('ovTermos'); }
+    else fechar($('ovTermos'));
     const ativo = !!prof.ativo_ate && prof.ativo_ate >= hoje() && prof.status !== 'inadimplente';
     window.PRO = ativo;
     const pill = $('pill');
@@ -120,9 +127,18 @@
   const abrir = id => { $(id).classList.add('show'); const f = $(id).querySelector('input,button'); if (f) f.focus(); };
   const fechar = el => el.classList.remove('show');
   document.querySelectorAll('.ov').forEach(o => {
+    if (o.id === 'ovTermos') return;   // o aceite não pode ser fechado sem responder
     o.addEventListener('click', e => { if (e.target === o || e.target.hasAttribute('data-close')) fechar(o); });
   });
-  document.addEventListener('keydown', e => { if (e.key === 'Escape') document.querySelectorAll('.ov.show').forEach(fechar); });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') document.querySelectorAll('.ov.show').forEach(o => { if (o.id !== 'ovTermos') fechar(o); }); });
+  $('tOk').onclick = async () => {
+    if (!$('tChk').checked) return msg($('tMsg'), 'Marque a caixa para confirmar que leu e aceita.', true);
+    $('tOk').disabled = true; msg($('tMsg'), 'Registrando...');
+    try { await api('/api/aceite', { versao: VERSAO }); await carregarPerfil(); }
+    catch (e) { msg($('tMsg'), e.message, true); }
+    $('tOk').disabled = false;
+  };
+  $('tSair').onclick = async () => { fechar($('ovTermos')); await auth.signOut(); };
 
   window.paywall = () => { if (!window.PRO) { msg($('pMsg'), ''); abrir('ovPay'); } };
   $('bAssinar').onclick = window.paywall;

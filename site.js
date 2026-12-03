@@ -2,6 +2,9 @@
 (function () {
   var C = window.APP_CONFIG || {};
   function fill() {
+    document.querySelectorAll('[data-if]').forEach(function (el) {
+      el.hidden = !C[el.getAttribute('data-if')];
+    });
     document.querySelectorAll('[data-c]').forEach(function (el) {
       var v = C[el.getAttribute('data-c')];
       if (v) el.textContent = v;
@@ -38,8 +41,17 @@
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', fill); else fill();
 
+  // ---------- Cookies (LGPD) ----------
+  // Essenciais (login e preferências) funcionam sempre. Google Ads só carrega com consentimento.
+  var KEY = 'cookies_escala5x2';
+  function lerConsent() { try { return JSON.parse(localStorage.getItem(KEY) || 'null'); } catch (e) { return null; } }
+  function gravarConsent(v) { try { localStorage.setItem(KEY, JSON.stringify({ escolha: v, em: new Date().toISOString() })); } catch (e) {} }
+
+  var adsCarregado = false;
   window.gtagConv = function () {};
-  if (C.GOOGLE_ADS_ID) {
+  function carregarAds() {
+    if (adsCarregado || !C.GOOGLE_ADS_ID) return;
+    adsCarregado = true;
     var s = document.createElement('script');
     s.async = true; s.src = 'https://www.googletagmanager.com/gtag/js?id=' + encodeURIComponent(C.GOOGLE_ADS_ID);
     document.head.appendChild(s);
@@ -51,4 +63,37 @@
       if (label) window.gtag('event', 'conversion', { send_to: C.GOOGLE_ADS_ID + '/' + label });
     };
   }
+
+  function banner() {
+    var b = document.getElementById('cookieBar');
+    if (b) { b.hidden = false; return; }
+    var st = document.createElement('style');
+    st.textContent = '#cookieBar{position:fixed;left:12px;right:12px;bottom:12px;z-index:15;max-width:620px;margin:0 auto;background:light-dark(#fff,#10152a);color:light-dark(#0b0d14,#e8ebf5);border:1px solid light-dark(#dde2ee,#232a42);border-radius:14px;padding:16px 18px;box-shadow:0 18px 40px -18px rgba(0,0,0,.35);font:15px/1.5 Inter,system-ui,sans-serif}' +
+      '#cookieBar p{margin:0 0 12px}#cookieBar a{color:light-dark(#1240e0,#8ea6ff)}#cookieBar .cb{display:flex;flex-wrap:wrap;gap:8px}' +
+      '#cookieBar button{min-height:44px;padding:0 16px;border-radius:10px;font:600 15px Inter,sans-serif;cursor:pointer;border:1px solid light-dark(#dde2ee,#232a42);background:transparent;color:inherit}' +
+      '#cookieBar button.ok{background:#1240e0;border-color:#1240e0;color:#fff}';
+    document.head.appendChild(st);
+    b = document.createElement('div');
+    b.id = 'cookieBar'; b.setAttribute('role', 'dialog'); b.setAttribute('aria-label', 'Aviso de cookies');
+    b.innerHTML = '<p>Usamos cookies essenciais para o login e para guardar sua escala. Com a sua permissão, usamos também cookies do Google para medir nossos anúncios. Saiba mais na <a href="/privacidade#cookies">Política de Privacidade</a>.</p>' +
+      '<div class="cb"><button type="button" class="ok" data-ck="todos">Aceitar todos</button><button type="button" data-ck="essenciais">Só os essenciais</button></div>';
+    b.addEventListener('click', function (e) {
+      var v = e.target.getAttribute && e.target.getAttribute('data-ck');
+      if (!v) return;
+      gravarConsent(v); b.hidden = true;
+      if (v === 'todos') carregarAds();
+    });
+    document.body.appendChild(b);
+  }
+
+  function iniciarCookies() {
+    var c = lerConsent();
+    if (c && c.escolha === 'todos') carregarAds();
+    if (!c) banner();
+    document.addEventListener('click', function (e) {
+      var t = e.target.closest && e.target.closest('[data-cookies]');
+      if (t) { e.preventDefault(); banner(); }
+    });
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', iniciarCookies); else iniciarCookies();
 })();
