@@ -200,7 +200,7 @@ footer{font-size:14px;color:var(--mute)}
 <li>Conferir a convenção coletiva do sindicato. Cláusulas que contrariam a nova regra perdem efeito em 16/12/2026.</li>
 <li>Definir a escala de cada pessoa com duas folgas semanais, uma de preferência no domingo.</li>
 <li>No comércio, o descanso precisa cair no domingo pelo menos uma vez a cada três semanas (Lei 10.101/2000).</li>
-<li>Para passar de 8h por dia (ex.: 8h24 para chegar a 42h em 5 dias), é preciso acordo ou convenção de compensação.</li>
+<li>Até 15/12/2027, a liminar do STF permite fazer as 42h em 5 dias de até 8h24, sem acordo coletivo e sem adicional. Acima disso, só com acordo ou convenção. O STF ainda vai julgar o mérito: acompanhe com seu contador.</li>
 <li>Manter o salário mensal e recalcular a hora: divisor 210 (42h) agora e 200 (40h) em dezembro de 2027.</li>
 <li>Reajustar o valor da hora de quem é horista.</li>
 <li>Comunicar a nova escala por escrito, ajustar contratos e atualizar o eSocial.</li>
@@ -325,7 +325,8 @@ function analyse(weeks){
   const alerts=[];
   const wkH=S.daily*5;
   if(wkH>S.limit+1e-9)alerts.push(['bad',`Com ${hfmt(S.daily)} por dia em 5 dias, a semana fica com ${hfmt(wkH)}, acima do limite de ${S.limit}h. Reduza as horas por dia para no máximo ${hfmt(S.limit/5)}.`]);
-  if(S.daily>8)alerts.push(['info',`${hfmt(S.daily)} por dia passa de 8h. Isso só é permitido com acordo ou convenção de compensação de horas.`]);
+  if(S.limit==42&&S.daily>8&&S.daily<=8.4+1e-9)alerts.push(['info',`${hfmt(S.daily)} por dia: permitido sem acordo coletivo pela liminar do STF (ADIs 8.041 e 8.042), sem adicional pelos minutos acima de 8h, enquanto o julgamento não terminar. Acompanhe com seu contador.`]);
+  else if(S.daily>8)alerts.push(['bad',`${hfmt(S.daily)} por dia passa de ${S.limit==42?'8h24':'8h'}. Isso só é permitido com acordo ou convenção coletiva de compensação.`]);
   S.emps.forEach(e=>{
     if(!S.sectors.some(s=>s.id===e.sec)){alerts.push(['bad',`${e.name||'Colaborador sem nome'} está sem setor e ficou fora da escala.`]);return}
     weeks.forEach((off,w)=>{const c=off[e.id]?off[e.id].size:0;if(c<2)alerts.push(['bad',`${e.name} tem só ${c} folga(s) na semana ${w+1}. A lei exige 2.`]);});
