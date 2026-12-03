@@ -59,7 +59,7 @@ nav{position:sticky;top:0;z-index:10;display:flex;justify-content:space-between;
 .blink{animation:blink 2.4s steps(1) infinite}@keyframes blink{50%{opacity:.25}}
 
 /* ---------- seção fixa: a semana muda ---------- */
-.story{position:relative;height:420vh;background:var(--zone)}
+.story{position:relative;height:270vh;background:var(--zone)}
 .stick{position:sticky;top:0;height:100vh;display:grid;align-items:center;padding:72px max(5vw,16px) 24px}
 .sgrid{max-width:1180px;margin:0 auto;width:100%;display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(20px,4vw,56px);align-items:center}
 .steps-t{position:relative;min-height:230px}
@@ -67,7 +67,11 @@ nav{position:sticky;top:0;z-index:10;display:flex;justify-content:space-between;
 .st.on{opacity:1;transform:none}
 .st .k{display:inline-block;font:600 14px Inter,sans-serif;color:var(--cobt);background:var(--card);border:1px solid var(--line);border-radius:99px;padding:4px 12px;margin-bottom:12px}
 .st p{color:var(--mute);margin:12px 0 0;max-width:42ch}
-.prog{display:flex;gap:6px;margin-top:18px}.prog i{height:4px;flex:1;border-radius:4px;background:var(--line);transition:background .3s}.prog i.on{background:var(--cob)}
+.prog{display:flex;gap:6px;margin-top:18px}
+.hint{position:absolute;left:50%;bottom:16px;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:2px;font:600 13px Inter,sans-serif;color:var(--cobt);background:var(--card);border:1px solid var(--line);border-radius:99px;padding:6px 14px;box-shadow:0 8px 20px -12px rgba(18,40,120,.4);transition:opacity .3s;pointer-events:none;z-index:3}
+.hint i{width:9px;height:9px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(45deg);animation:seta 1.2s ease-in-out infinite;margin-top:-2px}
+@keyframes seta{50%{transform:translateY(4px) rotate(45deg)}}
+.hint.off{opacity:0}.prog i{height:4px;flex:1;border-radius:4px;background:var(--line);transition:background .3s}.prog i.on{background:var(--cob)}
 .board{background:var(--card);border:1px solid var(--line);border-radius:14px;box-shadow:0 24px 48px -28px rgba(18,40,120,.35);overflow:hidden}
 .bhead{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:12px 14px;border-bottom:1px solid var(--line)}
 .bhead b{font:600 16px "Space Grotesk",sans-serif}
@@ -90,13 +94,13 @@ tr.new.on{display:table-row;animation:entra .6s cubic-bezier(.3,1.3,.5,1)}
 tr.new td:first-child{color:var(--ok);font-weight:600}
 tr.cov td{font-size:12px;font-weight:600;height:34px;color:var(--ok);transition:background .35s,color .35s}
 tr.cov td.x{background:var(--badz);color:var(--bad)}
-tr.cov{opacity:0;transition:opacity .4s}tr.cov.on{opacity:1}
+tr.cov{display:none}tr.cov.on{display:table-row;animation:entra .5s ease}
 .bfoot{padding:10px 14px;font-size:13px;color:var(--mute);border-top:1px solid var(--line);min-height:40px;transition:color .3s}
 .bfoot.bad{color:var(--bad);font-weight:600}.bfoot.ok{color:var(--ok);font-weight:600}
 
 
 /* ---------- seção: enviar para a equipe ---------- */
-.story2{position:relative;height:400vh;background:var(--bg)}
+.story2{position:relative;height:290vh;background:var(--bg)}
 .phone{position:relative;margin:0 auto;height:min(600px,64vh);aspect-ratio:9/18.5;border-radius:42px;background:#0b0d14;padding:11px;box-shadow:0 40px 70px -30px rgba(10,20,60,.55),inset 0 0 0 2px #2a3150}
 .phone::before{content:"";position:absolute;top:18px;left:50%;transform:translateX(-50%);width:34%;height:22px;border-radius:14px;background:#0b0d14;z-index:5}
 .scr{position:relative;width:100%;height:100%;border-radius:32px;overflow:hidden;background:#fff;color:#0b0d14;font:13px/1.35 Inter,system-ui,sans-serif}
@@ -143,6 +147,54 @@ tr.cov{opacity:0;transition:opacity .4s}tr.cov.on{opacity:1}
 .ntf p{margin:0;font-size:12px}.ntf p b{display:block}
 .lock .who3{margin-top:auto;margin-bottom:18px;font-size:11px;opacity:.85;background:rgba(0,0,0,.25);padding:4px 10px;border-radius:99px}
 @media(max-width:860px){.story2 .sgrid{gap:10px}.phone{height:min(500px,calc(100vh - 290px))}}
+
+
+/* ---------- seção: mural ---------- */
+.story3{position:relative;height:290vh;background:var(--zone)}
+.mscene{position:relative;width:100%;max-width:560px;margin:0 auto;aspect-ratio:4/3.3;max-height:64vh}
+.cork{position:absolute;inset:3% 2% 16% 2%;border:clamp(7px,1.4vw,12px) solid #8a5a2b;border-radius:10px;background:#c9965e radial-gradient(circle at 20% 30%,rgba(0,0,0,.08) 1px,transparent 1.5px) 0 0/9px 9px;box-shadow:inset 0 0 30px rgba(0,0,0,.25),0 20px 40px -24px rgba(0,0,0,.5)}
+.note{position:absolute;width:24%;padding:6% 3%;font:600 clamp(8px,1.5vw,12px)/1.25 Inter,sans-serif;color:#3a2a10;box-shadow:0 6px 10px -6px rgba(0,0,0,.4)}
+.note.n1{left:5%;top:9%;background:#ffe27a;transform:rotate(-5deg)}.note.n2{right:5%;top:14%;background:#a8e6c1;transform:rotate(4deg)}.note.n3{left:7%;bottom:10%;background:#ffc2c2;transform:rotate(3deg);width:20%}
+.note::before{content:"";position:absolute;top:-5px;left:45%;width:10px;height:10px;border-radius:50%;background:#e5484d;box-shadow:inset -2px -2px 0 rgba(0,0,0,.25)}
+.printer{position:absolute;right:4%;bottom:0;width:44%;height:24%;z-index:3;transition:opacity .5s,transform .5s}
+.printer .pt{position:absolute;left:6%;right:6%;top:0;height:22%;background:#3b4254;border-radius:6px 6px 0 0}
+.printer .pb{position:absolute;inset:18% 0 0 0;background:linear-gradient(#e8ebf3,#c9cfdd);border-radius:8px;box-shadow:0 10px 20px -10px rgba(0,0,0,.5)}
+.printer .pb::after{content:"";position:absolute;right:10%;top:30%;width:8px;height:8px;border-radius:50%;background:#2fb36b;box-shadow:0 0 6px #2fb36b}
+.sheet{position:absolute;width:42%;aspect-ratio:1/1.25;background:#fff;color:#111;border-radius:2px;padding:3%;box-shadow:0 10px 24px -10px rgba(0,0,0,.45);z-index:2;transition:left .9s cubic-bezier(.5,0,.2,1),top .9s cubic-bezier(.5,0,.2,1),transform .9s cubic-bezier(.5,0,.2,1);font-size:clamp(5px,1vw,8px);line-height:1.2}
+.sheet .sh{font:600 clamp(7px,1.4vw,11px) "Space Grotesk",sans-serif;border-bottom:1.5px solid #1240e0;padding-bottom:2px;margin-bottom:3px}
+.sheet .sh small{display:block;font:500 clamp(5px,.9vw,7px) Inter,sans-serif;color:#555}
+.sheet .gr{display:grid;grid-template-columns:2.1fr repeat(7,1fr);gap:1px;background:#bbb;border:1px solid #bbb}
+.sheet .gr span{background:#fff;padding:2px 1px;text-align:center;white-space:nowrap;overflow:hidden}
+.sheet .gr span.n{text-align:left;padding-left:2px;font-weight:600}
+.sheet .gr span.h{background:#eef2ff;font-weight:600}
+.sheet .gr span.s{grid-column:1/-1;background:#1240e0;color:#fff;text-align:left;padding-left:3px;font-weight:600}
+.sheet .gr span.f{background:#ffe9cc;color:#7a4300;font-weight:700}
+.sheet .gr .row{display:contents}
+.sheet .gr .row.hl span{box-shadow:inset 0 0 0 99px rgba(255,214,0,.0);transition:box-shadow .4s}
+.mscene.s2 .sheet .gr .row.hl span,.mscene.s3 .sheet .gr .row.hl span{box-shadow:inset 0 0 0 99px rgba(255,214,0,.45)}
+.sigs{display:flex;gap:8%;margin-top:9%}
+.sigs div{flex:1;position:relative;border-top:1px solid #111;padding-top:2px;font-size:clamp(4px,.8vw,6px);color:#444}
+.sigs svg{position:absolute;left:0;bottom:4px;width:100%;height:16px;overflow:visible}
+.sigs path{fill:none;stroke:#1d2b8f;stroke-width:1.4;stroke-linecap:round;stroke-dasharray:140;stroke-dashoffset:140;transition:stroke-dashoffset 1.1s ease .2s}
+.mscene.s3 .sigs path{stroke-dashoffset:0}
+.mscene.s3 .sigs div+div path{transition-delay:.9s}
+.stamp{position:absolute;right:6%;bottom:8%;font:700 clamp(9px,1.8vw,14px) Inter,sans-serif;color:#0f7a43;border:2px solid #0f7a43;border-radius:6px;padding:2px 6px;transform:rotate(-12deg) scale(2.2);opacity:0;transition:transform .35s cubic-bezier(.3,1.5,.5,1) 1.6s,opacity .2s 1.6s}
+.mscene.s3 .stamp{opacity:.9;transform:rotate(-12deg) scale(1)}
+.tack{position:absolute;top:-6px;left:50%;width:14px;height:14px;margin-left:-7px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#ff8a7f,#c4281c);box-shadow:0 3px 4px rgba(0,0,0,.35);transform:scale(0) translateY(-20px);transition:transform .35s cubic-bezier(.3,1.6,.5,1) .7s}
+.mscene.s1 .tack,.mscene.s2 .tack,.mscene.s3 .tack{transform:none}
+/* estados */
+.mscene{overflow:hidden}.mscene .sheet{left:53%;top:13%;transform:none}
+.mscene.s0 .sheet{animation:sai 1.6s cubic-bezier(.3,.7,.4,1) both}
+@keyframes sai{from{transform:translateY(100%)}to{transform:none}}
+.mscene.s0 .printer{opacity:1}
+.mscene:not(.s0) .printer{opacity:0;transform:translateY(20%)}
+.mscene:not(.s0) .sheet{left:29%;top:9%;transform:rotate(-1.5deg);z-index:4}
+.crowd{position:absolute;left:0;right:0;bottom:-2%;height:34%;z-index:5;display:flex;justify-content:center;gap:4%;transform:translateY(110%);transition:transform .8s cubic-bezier(.3,1.1,.5,1);pointer-events:none}
+.crowd svg{height:100%;width:auto}
+.mscene.s2 .crowd,.mscene.s3 .crowd{transform:none}
+.say{position:absolute;left:6%;top:56%;z-index:6;background:#fff;color:#111;font:600 clamp(9px,1.7vw,13px) Inter,sans-serif;padding:6px 10px;border-radius:12px 12px 12px 2px;box-shadow:0 8px 16px -8px rgba(0,0,0,.4);opacity:0;transform:translateY(8px) scale(.9);transition:opacity .3s .6s,transform .3s .6s}
+.mscene.s2 .say{opacity:1;transform:none}
+@media(max-width:860px){.mscene{max-height:none;width:min(100%,calc((100vh - 300px) * 4 / 3.3))}}
 
 /* ---------- números ---------- */
 .nums{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line);margin-top:24px;border-radius:12px;overflow:hidden}
@@ -291,9 +343,40 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-betw
 <tbody id="wkb"></tbody></table>
 <div class="bfoot" id="bfoot">Escala atual, antes da mudança.</div>
 </div>
-</div></div>
+</div><div class="hint" aria-hidden="true">Continue rolando<i></i></div></div>
 </section>
 
+
+<!-- ---------- história 3: mural ---------- -->
+<section class="story3" id="mural" aria-label="A escala no mural dos colaboradores">
+<div class="stick"><div class="sgrid">
+<div>
+<div class="steps-t" id="st3">
+<div class="st" data-st="0"><span class="k">PDF pronto</span><h2>A escala sai pronta para imprimir</h2><p>Um clique em "Imprimir / PDF" e a folha da semana está na mão.</p></div>
+<div class="st" data-st="1"><span class="k">No mural</span><h2>Destaque no mural dos colaboradores</h2><p>Uma folha por semana, com setores, horários e folgas em destaque, fácil de ler de longe.</p></div>
+<div class="st" data-st="2"><span class="k">Na rotina da loja</span><h2>Cada um encontra a sua folga</h2><p>Ninguém precisa perguntar para o gerente. Está tudo ali, com nome e data.</p></div>
+<div class="st" data-st="3"><span class="k">Com respaldo</span><h2>Assinatura do responsável e ciência da equipe</h2><p>A folha tem espaço para assinar. A escala fica combinada e registrada.</p></div>
+</div>
+<div class="prog" id="pg3" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+</div>
+<div class="mscene s0" id="mscene" aria-hidden="true">
+ <div class="cork">
+  <div class="note n1">Reunião sexta às 8h</div>
+  <div class="note n2">Meta de dezembro: bater o Natal!</div>
+  <div class="note n3">Uniforme novo chegou</div>
+ </div>
+ <div class="sheet"><span class="tack"></span>
+  <div class="sh">Mercado Bom Preço<small>Escala 5x2 · semana de 14 a 20/12</small></div>
+  <div class="gr"><span class="h n">Nome</span><span class="h">S 14</span><span class="h">T 15</span><span class="h">Q 16</span><span class="h">Q 17</span><span class="h">S 18</span><span class="h">S 19</span><span class="h">D 20</span><span class="s">Caixa</span><div class="row hl"><span class="n">Ana</span><span class="f">FOLGA</span><span>08–17</span><span>08–17</span><span>08–17</span><span>08–17</span><span>08–17</span><span class="f">FOLGA</span></div><div class="row"><span class="n">Bruno</span><span>08–17</span><span class="f">FOLGA</span><span>08–17</span><span>08–17</span><span>08–17</span><span>08–17</span><span class="f">FOLGA</span></div><div class="row"><span class="n">Carla</span><span>08–17</span><span>08–17</span><span class="f">FOLGA</span><span class="f">FOLGA</span><span>08–17</span><span>08–17</span><span>08–17</span></div><div class="row"><span class="n">Diego</span><span>08–17</span><span>08–17</span><span>08–17</span><span>08–17</span><span class="f">FOLGA</span><span class="f">FOLGA</span><span>08–17</span></div></div>
+  <div class="sigs"><div><svg viewBox="0 0 100 16" preserveAspectRatio="none"><path d="M2 12 C10 2,16 14,24 6 S38 12,44 4 S60 14,70 6 S86 10,96 5"/></svg>Responsável</div><div><svg viewBox="0 0 100 16" preserveAspectRatio="none"><path d="M4 10 C12 4,18 13,28 7 S44 3,52 10 S70 4,80 9 S92 6,98 8"/></svg>Ciência</div></div>
+  <span class="stamp">CIENTE</span>
+ </div>
+ <div class="printer"><div class="pt"></div><div class="pb"></div></div>
+ <div class="say">Achei: folga segunda e domingo!</div>
+ <div class="crowd"><svg viewBox="0 0 40 80"><use href="#pp" width="40" height="80" style="--sh:#e5484d;--sk:#c98e6b"/></svg><svg viewBox="0 0 40 80"><use href="#pp" width="40" height="80" style="--sh:#2fb36b;--sk:#f1c7a3"/></svg><svg viewBox="0 0 40 80"><use href="#pp" width="40" height="80" style="--sh:#ff9f1c;--sk:#a8724f"/></svg></div>
+</div>
+</div><div class="hint" aria-hidden="true">Continue rolando<i></i></div></div>
+</section>
 
 <!-- ---------- história 2: enviar para a equipe ---------- -->
 <section class="story2" id="envio" aria-label="Como a escala chega na equipe">
@@ -340,7 +423,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-betw
   <span class="who3">Celular do Diego</span>
  </div>
 </div></div>
-</div></div>
+</div><div class="hint" aria-hidden="true">Continue rolando<i></i></div></div>
 </section>
 
 <section class="band"><div class="wrap">
@@ -371,7 +454,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-betw
 <div class="vs">
 <div class="rv"><h3>Planilha na mão</h3><p class="px">Grátis, mas custa horas</p><ul><li>Montar e refazer a cada falta ou troca</li><li>Fácil esquecer domingo, feriado ou a 2ª folga</li><li>Não mostra onde vai faltar gente nem quanto custa</li></ul></div>
 <div class="rv d1"><h3>Consultoria ou escritório</h3><p class="px">Bom, mas caro e lento</p><ul><li>Cobrado por projeto ou por hora</li><li>Depende da agenda de outra pessoa</li><li>Cada mudança na equipe vira um novo pedido</li></ul></div>
-<div class="us rv d2"><h3>Escala 5x2</h3><p class="px">R$ <span data-promo-val>29,90</span>/mês, equipe ilimitada</p><ul><li>Escala pronta em minutos, com datas e feriados</li><li>Mostra onde falta gente e quanto custa resolver</li><li>Refaz na hora quando alguém sai, entra ou troca folga</li><li>PDF para a parede, Excel para o contador e WhatsApp para a equipe</li><li>Garantia de 7 dias</li></ul></div>
+<div class="us rv d2"><h3>Escala 5x2</h3><p class="px">R$ <span data-promo-val>29,90</span>/mês, equipe ilimitada</p><ul><li>Escala pronta em minutos, com datas e feriados</li><li>Mostra onde falta gente e quanto custa resolver</li><li>Refaz na hora quando alguém sai, entra ou troca folga</li><li>PDF pronto para o mural dos colaboradores, Excel para o contador e WhatsApp para a equipe</li><li>Garantia de 7 dias</li></ul></div>
 </div>
 </div></section>
 
@@ -397,7 +480,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-betw
 <li><strong>Sem limite de funcionários</strong> e de setores</li>
 <li>Escala de 4 semanas com rodízio de domingo e feriados</li>
 <li>Horário de entrada e saída de cada pessoa</li>
-<li>Imprimir ou salvar em PDF, planilha do Excel e envio pelo WhatsApp</li>
+<li>PDF pronto para destacar no mural dos colaboradores, planilha do Excel e envio pelo WhatsApp</li>
 <li>Quanto custa fechar a escala e o valor novo da hora</li>
 <li>Dados salvos na sua conta, em qualquer aparelho</li>
 </ul>
@@ -543,6 +626,15 @@ function aplicar2(f){
 aplicar2(0);
 const story2=document.getElementById('envio');
 
+
+// ---- história 3: mural
+const st3=[...document.querySelectorAll('#st3 .st')],pg3=[...document.querySelectorAll('#pg3 i')],ms=document.getElementById('mscene');
+let fase3=-1;
+function aplicar3(f){if(f===fase3)return;fase3=f;st3.forEach((s,i)=>s.classList.toggle('on',i===f));pg3.forEach((b,i)=>b.classList.toggle('on',i<=f));ms.className='mscene s'+f;}
+aplicar3(0);
+const story3=document.getElementById('mural');
+const hints=[...document.querySelectorAll('.hint')];
+
 // ---- rolagem: paralaxe, história fixa, faixa
 const layers = [...document.querySelectorAll('#scene .layer')];
 const story = document.getElementById('mudanca');
@@ -558,6 +650,10 @@ function onScroll() {
   const r2 = story2.getBoundingClientRect();
   const p2 = Math.min(1, Math.max(0, -r2.top / (r2.height - vh)));
   aplicar2(p2 < .22 ? 0 : p2 < .48 ? 1 : p2 < .74 ? 2 : 3);
+  const r3 = story3.getBoundingClientRect();
+  const p3 = Math.min(1, Math.max(0, -r3.top / (r3.height - vh)));
+  aplicar3(p3 < .22 ? 0 : p3 < .48 ? 1 : p3 < .74 ? 2 : 3);
+  [[hints[0], p], [hints[1], p3], [hints[2], p2]].forEach(([h, q]) => h && h.classList.toggle('off', q > .9));
   const c = crew.getBoundingClientRect();
   if (c.top < vh && c.bottom > 0) {
     const q = (vh - c.top) / (vh + c.height);
