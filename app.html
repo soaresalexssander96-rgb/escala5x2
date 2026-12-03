@@ -106,6 +106,18 @@ footer{font-size:14px;color:var(--mute)}
 .price s.de{display:block;font-size:16px;color:var(--mute);font-weight:500;margin-bottom:4px}
 .promo{margin:0 0 14px;padding:10px 12px;border-radius:8px;background:var(--zone);color:var(--cobt);font-size:14px;font-weight:600}
 [hidden]{display:none!important}
+.grid th small{display:block;font-weight:500;color:var(--mute);font-size:12px}
+.grid th.fer{background:light-dark(#fff4e5,#3a2a10)}.grid th.fer small{color:light-dark(#a35a00,#ffb366);font-weight:600}
+.grid th.pre small{opacity:.7}
+.lockbox{position:relative;border-radius:10px;overflow:hidden;margin-bottom:22px;min-height:320px;border:1px solid var(--line)}
+.lockbox .lk .opt{min-height:318px}
+@media(max-width:600px){.lockbox{min-height:400px}.lockbox .lk .opt{min-height:200px}}
+.lockbox .lk{filter:blur(6px);opacity:.55;pointer-events:none;user-select:none}
+.lkov{position:absolute;inset:0;display:grid;place-content:center;justify-items:center;text-align:center;gap:10px;padding:20px;background:light-dark(rgba(238,242,255,.55),rgba(10,13,24,.55))}
+.lkov b{font:600 clamp(20px,3vw,26px)/1.15 "Space Grotesk",sans-serif;max-width:26ch}
+.lkov p{margin:0;color:var(--ink);max-width:46ch;font-size:15px}
+.kpi.lock{cursor:pointer}.kpi.lock b{color:var(--cobt)}
+.vnote{font-size:13px;color:var(--mute);margin:6px 0 0}
 @media(max-width:600px){.top{padding:8px 10px}.top .btn{min-height:40px;padding:0 12px;font-size:14px}.top .saved{order:9;flex-basis:100%;min-width:0}#tabs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}#tabs .tab{font-size:14px;padding:0 8px}}
 </style>
 </head>
@@ -164,6 +176,7 @@ footer{font-size:14px;color:var(--mute)}
 <div class="row"><div><label for="mode">Regra de folga padrão</label><select id="mode"><option value="2f">2 folgas na semana (domingo é dia de trabalho, em rodízio)</option><option value="dom">Domingo + 1 folga na semana</option></select></div></div>
 <label>Dias de funcionamento</label><div class="days" id="open" style="margin-bottom:12px"></div>
 <div class="row">
+<div><label for="inicio">Início da escala</label><input id="inicio" type="date"></div>
 <div><label for="daily">Horas por dia</label><input id="daily" type="number" step="0.1" min="1" max="12"></div>
 <div><label for="limit">Limite semanal</label><select id="limit"><option value="42">42h (dez/2026)</option><option value="40">40h (dez/2027)</option></select></div>
 <div><label for="enc">Fator de custo de contratar</label><input id="enc" type="number" step="0.1" min="1" max="3"></div>
@@ -231,12 +244,19 @@ const uid=()=>Math.random().toString(36).slice(2,9);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const brl=v=>(isFinite(v)?v:0).toLocaleString('pt-BR',{style:'currency',currency:'BRL',maximumFractionDigits:0});
 const brl2=v=>(isFinite(v)?v:0).toLocaleString('pt-BR',{style:'currency',currency:'BRL'});
+const FER={'01-01':'Ano Novo','04-21':'Tiradentes','05-01':'Dia do Trabalho','09-07':'Independência','10-12':'N. Sra. Aparecida','11-02':'Finados','11-15':'Proclamação','11-20':'Consciência Negra','12-25':'Natal'};
+const segunda=iso=>{const d=new Date((iso||'2026-12-14')+'T12:00:00Z');if(isNaN(d))return new Date('2026-12-14T12:00:00Z');const k=(d.getUTCDay()+6)%7;d.setUTCDate(d.getUTCDate()-k);return d};
+const dia=(w,d)=>{const x=segunda(S.inicio);x.setUTCDate(x.getUTCDate()+w*7+d);return x};
+const ddmm=x=>String(x.getUTCDate()).padStart(2,'0')+'/'+String(x.getUTCMonth()+1).padStart(2,'0');
+const isoD=x=>x.toISOString().slice(0,10);
+const feriado=x=>FER[isoD(x).slice(5)]||'';
+const semLabel=w=>{const a=dia(w,0),b=dia(w,6);return a.getUTCMonth()===b.getUTCMonth()?String(a.getUTCDate()).padStart(2,'0')+' a '+ddmm(b):ddmm(a)+' a '+ddmm(b)};
 const hfmt=h=>{const m=Math.round(h*60);return Math.floor(m/60)+'h'+(m%60?String(m%60).padStart(2,'0'):'')};
 
 function sample(){
   const s1=uid(),s2=uid(),s3=uid();
   const mk=(n,r,sec,sal)=>({id:uid(),name:n,role:r,sec,sal,fix:-1});
-  return {empresa:'Mercado Bom Preço',mode:'2f',open:[1,1,1,1,1,1,1],daily:8,limit:42,enc:1.8,
+  return {empresa:'Mercado Bom Preço',inicio:'2026-12-14',mode:'2f',open:[1,1,1,1,1,1,1],daily:8,limit:42,enc:1.8,
     sectors:[{id:s1,name:'Caixa',min:[3,3,3,3,4,5,2]},{id:s2,name:'Reposição',min:[2,2,2,2,2,4,2]},{id:s3,name:'Açougue',min:[1,1,1,1,1,2,1]}],
     emps:[mk('Ana Souza','Operadora de caixa',s1,1900),mk('Bruno Lima','Operador de caixa',s1,1900),mk('Carla Dias','Operadora de caixa',s1,1900),mk('Diego Alves','Operador de caixa',s1,1900),mk('Elaine Rocha','Fiscal de caixa',s1,2300),
       mk('Fábio Nunes','Repositor',s2,1850),mk('Gabriel Costa','Repositor',s2,1850),mk('Helena Prado','Repositora',s2,1850),
@@ -245,6 +265,7 @@ function sample(){
 let S;
 try{S=JSON.parse(localStorage.getItem('escala5x2'))}catch(e){}
 if(!S||!S.sectors)S=sample();
+S.inicio=S.inicio||'2026-12-14';
 let W=0;
 const save=()=>{try{localStorage.setItem('escala5x2',JSON.stringify(S))}catch(e){};if(window.onSave)window.onSave(S)};
 
@@ -320,10 +341,10 @@ function render(){
   document.getElementById('kpis').innerHTML=`
    <div class="kpi"><b>${S.emps.length}</b><span>colaboradores</span></div>
    <div class="kpi ${A.gapDays?'bad':'good'}"><b>${A.gapDays}</b><span>dias com falta de gente (4 semanas)</span></div>
-   <div class="kpi ${best?'bad':'good'}"><b>${brl(best)}</b><span>custo extra por mês (opção mais barata)</span></div>
+   ${window.PRO?`<div class="kpi ${best?'bad':'good'}"><b>${brl(best)}</b><span>custo extra por mês (opção mais barata)</span></div>`:`<div class="kpi lock" data-pay role="button" tabindex="0"><b>R$ ●●●</b><span>custo extra por mês · toque para liberar</span></div>`}
    <div class="kpi ${nBad?'bad':'good'}"><b>${nBad}</b><span>alertas legais</span></div>`;
-  document.getElementById('tabs').innerHTML=[0,1,2,3].map(w=>{const lk=w>0&&!window.PRO;return `<button class="tab${lk?' lock':''}" role="tab" data-w="${w}" ${lk?'data-lock="1"':''} aria-selected="${w===W}">Semana ${w+1}${lk?' · assinantes':''}</button>`}).join('');
-  let h=`<colgroup><col class="c0">${D.map(()=>'<col>').join('')}</colgroup><thead><tr><th style="text-align:left;padding-left:10px">Nome</th>${D.map((d,i)=>`<th class="${i===6?'dom':''}">${d}${S.open[i]?'':'<br><small>fechado</small>'}</th>`).join('')}</tr></thead><tbody>`;
+  document.getElementById('tabs').innerHTML=[0,1,2,3].map(w=>{const lk=w>0&&!window.PRO;return `<button class="tab${lk?' lock':''}" role="tab" data-w="${w}" ${lk?'data-lock="1"':''} aria-selected="${w===W}">${semLabel(w)}${lk?' · assinantes':''}</button>`}).join('')+`<p class="vnote" style="flex-basis:100%">A nova regra vale a partir de quarta, 16/12/2026. Feriados nacionais aparecem em laranja.</p>`;
+  let h=`<colgroup><col class="c0">${D.map(()=>'<col>').join('')}</colgroup><thead><tr><th style="text-align:left;padding-left:10px">Nome</th>${D.map((d,i)=>{const x=dia(W,i),f=feriado(x),pre=isoD(x)<'2026-12-16';return `<th class="${i===6?'dom ':''}${f?'fer ':''}${pre?'pre':''}" title="${f?esc(f):''}">${d}<small>${ddmm(x)}${f?' · '+esc(f):''}${S.open[i]?'':' · fechado'}</small></th>`}).join('')}</tr></thead><tbody>`;
   S.sectors.forEach((sec,si)=>{
     const es=S.emps.filter(e=>e.sec===sec.id);
     h+=`<tr class="sec"><td colspan="8">${esc(sec.name||'Setor')} · ${es.length} pessoa(s)</td></tr>`;
@@ -341,21 +362,28 @@ function render(){
   const al=A.alerts.slice();
   if(!al.length)al.push(['info','Nenhum alerta: todos têm 2 folgas por semana e o domingo está em rodízio.']);
   document.getElementById('alerts').innerHTML=al.map(a=>`<li class="${a[0]==='info'?'info':''}">${esc(a[1])}</li>`).join('');
-  document.getElementById('opts').innerHTML=totalGap?`
+  const optsHtml=totalGap?`
    <div class="opt"><h3>Contratar</h3><b>${brl(A.hire)}/mês</b><p>${A.hires} contratação(ões) para cobrir a falta média de ${totalGap.toFixed(1).replace('.',',')} turno(s) por semana. Custo calculado com salário médio do setor × fator ${String(S.enc).replace('.',',')}. É a solução segura.</p></div>
    <div class="opt"><h3>Pagar folga trabalhada</h3><b>${brl(A.dbl)}/mês</b><p>Chamar alguém no dia de folga, pago em dobro. Pode parecer mais barato, mas tira a segunda folga da pessoa e gera risco trabalhista se virar rotina.</p></div>`
    :`<div class="opt"><h3>Escala fechada</h3><b>${brl(0)}</b><p>Com a equipe atual dá para cumprir as duas folgas e o mínimo de cada setor. Custo extra só com a hora mais cara (tabela abaixo).</p></div>`;
+  if(window.PRO){document.getElementById('opts').innerHTML=optsHtml}
+  else{
+    const fake=`<div class="opts" style="margin:0"><div class="opt"><h3>Contratar</h3><b>R$ 0.000/mês</b><p>Quantas pessoas contratar e quanto custa por mês.</p></div><div class="opt"><h3>Pagar folga trabalhada</h3><b>R$ 000/mês</b><p>Quanto sai pagar as faltas em dobro.</p></div></div>`;
+    const msg=totalGap?`Sua escala tem ${A.gapDays} dia(s) com falta de gente nas próximas 4 semanas. Veja se compensa contratar ou pagar horas extras, e quanto cada opção custa por mês.`:`Sua equipe fecha a escala. Veja quanto a hora de cada colaborador vai encarecer com a nova regra.`;
+    document.getElementById('opts').innerHTML=`<div class="lockbox" style="grid-column:1/-1">${'<div class="lk">'+fake+'</div>'}<div class="lkov"><b>Descubra quanto custa fechar a sua escala</b><p>${esc(msg)}</p><button class="btn pri" data-pay>Liberar custos e escala completa</button></div></div>`;
+  }
   const div=S.limit*5;
   let tot0=0;
   document.getElementById('hours').innerHTML=`<thead><tr><th>Colaborador</th><th class="n">Salário</th><th class="n">Hora hoje (÷220)</th><th class="n">Hora nova (÷${div})</th><th class="n">Hora extra 50%</th></tr></thead><tbody>`+
-   S.emps.map(e=>{const s=+e.sal||0;tot0+=s;return `<tr><td>${esc(e.name||'Sem nome')}</td><td class="n">${brl2(s)}</td><td class="n">${brl2(s/220)}</td><td class="n">${brl2(s/div)}</td><td class="n">${brl2(s/div*1.5)}</td></tr>`}).join('')+
-   `</tbody><tfoot><tr><td colspan="5" class="note">A hora fica ${((220/div-1)*100).toFixed(1).replace('.',',')}% mais cara. Folha mensal atual: ${brl(tot0)}.</td></tr></tfoot>`;
+   S.emps.map(e=>{const s=+e.sal||0;tot0+=s;const v=x=>window.PRO?brl2(x):'<span style="filter:blur(5px)">R$ 00,00</span>';return `<tr><td>${esc(e.name||'Sem nome')}</td><td class="n">${brl2(s)}</td><td class="n">${brl2(s/220)}</td><td class="n">${v(s/div)}</td><td class="n">${v(s/div*1.5)}</td></tr>`}).join('')+
+   (window.PRO?`</tbody><tfoot><tr><td colspan="5" class="note">A hora fica ${((220/div-1)*100).toFixed(1).replace('.',',')}% mais cara. Folha mensal atual: ${brl(tot0)}.</td></tr></tfoot>`:`</tbody><tfoot><tr><td colspan="5" class="note">Os valores novos da hora e da hora extra ficam disponíveis na assinatura.</td></tr></tfoot>`);
   window._last={weeks,A};
 }
 
 function renderForms(){
   document.getElementById('emp').value=S.empresa||'';
   document.getElementById('daily').value=S.daily;
+  document.getElementById('inicio').value=isoD(segunda(S.inicio));
   document.getElementById('limit').value=String(S.limit);
   document.getElementById('enc').value=S.enc;
   document.getElementById('mode').value=S.mode||'2f';
@@ -373,6 +401,7 @@ function renderForms(){
 
 const upd=(clearOv)=>{if(clearOv)S.ov={};save();render()};
 document.addEventListener('click',ev=>{
+  const pz=ev.target.closest('[data-pay]');if(pz){if(window.paywall)window.paywall();return}
   const t=ev.target.closest('button');if(!t)return;
   if(t.dataset.w){if(t.dataset.lock){if(window.paywall)window.paywall();return}W=+t.dataset.w;render();return}
   if(t.classList.contains('cell')&&t.dataset.e){
@@ -386,11 +415,11 @@ document.addEventListener('click',ev=>{
   if(t.id==='addEmp'){S.emps.push({id:uid(),name:'',role:'',sec:S.sectors[0]?S.sectors[0].id:'',sal:1800,fix:-1});renderForms();upd(true);return}
   if(t.id==='reauto'){upd(true);return}
   if(t.id==='sample'){S=sample();W=0;renderForms();upd();return}
-  if(t.id==='clear'){S={empresa:'',mode:'2f',open:[1,1,1,1,1,1,1],daily:8,limit:42,enc:1.8,sectors:[],emps:[],ov:{}};W=0;renderForms();upd();return}
+  if(t.id==='clear'){S={empresa:'',inicio:'2026-12-14',mode:'2f',open:[1,1,1,1,1,1,1],daily:8,limit:42,enc:1.8,sectors:[],emps:[],ov:{}};W=0;renderForms();upd();return}
   if(t.id==='copy'){
     if(!window.PRO){if(window.paywall)window.paywall();return}
-    const {weeks,A}=window._last,lines=[`Escala 5x2 – ${S.empresa||'Minha empresa'} (semana 1)`,''];
-    S.emps.forEach(e=>{const o=weeks[0][e.id];if(o)lines.push(`${e.name} (${e.role}): folga ${[...o].sort().map(d=>D[d]).join(' e ')}`)});
+    const {weeks,A}=window._last,lines=[`Escala 5x2 – ${S.empresa||'Minha empresa'} (semana de ${semLabel(0)})`,''];
+    S.emps.forEach(e=>{const o=weeks[0][e.id];if(o)lines.push(`${e.name} (${e.role}): folga ${[...o].sort().map(d=>D[d]+' '+ddmm(dia(0,d))).join(' e ')}`)});
     lines.push('',`Dias com falta de gente em 4 semanas: ${A.gapDays}`);
     if(A.hires)lines.push(`Contratar: ${A.hires} pessoa(s), cerca de ${brl(A.hire)}/mês`);
     lines.push(`Alertas: ${A.alerts.length}`);
@@ -409,9 +438,10 @@ document.addEventListener('input',ev=>{
   if(t.dataset.e&&t.dataset.f){const e=S.emps.find(x=>x.id===t.dataset.e);if(!e)return;const f=t.dataset.f;
     e[f]=(f==='sal'||f==='fix')?+t.value:t.value;upd(f==='sec'||f==='fix'||f==='mode');}
 });
-document.addEventListener('change',ev=>{if(ev.target.id==='limit'){S.limit=+ev.target.value;upd()}if(ev.target.id==='mode'){S.mode=ev.target.value;upd(true)}});
+document.addEventListener('keydown',ev=>{if(ev.key==='Enter'&&ev.target.matches&&ev.target.matches('.kpi[data-pay]')&&window.paywall)window.paywall()});
+document.addEventListener('change',ev=>{if(ev.target.id==='inicio'){S.inicio=ev.target.value||'2026-12-14';W=0;upd(true);return}if(ev.target.id==='limit'){S.limit=+ev.target.value;upd()}if(ev.target.id==='mode'){S.mode=ev.target.value;upd(true)}});
 renderForms();render();
-window.ESC={get:()=>S,set:v=>{if(v&&v.sectors){S=v;S.ov=S.ov||{};S.mode=S.mode||'2f';W=0;renderForms();render()}},refresh:()=>{if(!window.PRO)W=0;render()}};
+window.ESC={get:()=>S,set:v=>{if(v&&v.sectors){S=v;S.ov=S.ov||{};S.mode=S.mode||'2f';S.inicio=S.inicio||'2026-12-14';W=0;renderForms();render()}},refresh:()=>{if(!window.PRO)W=0;render()}};
 }
 </script>
 <script src="/app.js"></script>
