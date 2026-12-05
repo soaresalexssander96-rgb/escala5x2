@@ -149,6 +149,44 @@ tr.cov{display:none}tr.cov.on{display:table-row;animation:entra .5s ease}
 @media(max-width:860px){.story2 .sgrid{gap:10px}.phone{height:min(500px,calc(100vh - 290px))}}
 
 
+/* ---------- seção: cobertura hora a hora ---------- */
+.story4{position:relative;height:280vh;background:var(--bg)}
+.cvs{position:relative;width:100%;max-width:600px;margin:0 auto;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px 16px 12px;box-shadow:0 24px 50px -30px rgba(18,40,120,.45)}
+.cvs .cvh{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+.cvs .cvh b{font:600 16px "Space Grotesk",sans-serif}
+.cvst{font:600 13px Inter,sans-serif;padding:4px 10px;border-radius:99px;background:var(--zone);color:var(--cobt);transition:background .4s,color .4s;white-space:nowrap}
+.cvs.c1 .cvst{background:var(--badz);color:var(--bad)}
+.cvs.c3 .cvst{background:var(--okz);color:var(--ok)}
+.cvlg{display:flex;gap:14px;font-size:12px;color:var(--mute);margin:8px 0 4px;flex-wrap:wrap}
+.cvlg span{display:flex;align-items:center;gap:5px}.cvlg span::before{content:"";width:12px;height:10px;border-radius:2px;background:var(--cob)}
+.cvlg span.m::before{height:0;border-top:2px dashed var(--ink);background:none;width:14px;opacity:0;transition:opacity .3s}
+.cvs:not(.c0) .cvlg span.m::before{opacity:1}
+.cvb{position:relative;display:grid;grid-template-columns:repeat(14,minmax(0,1fr));gap:clamp(2px,.6vw,6px);height:clamp(130px,26vh,230px);margin-top:26px;border-bottom:1px solid var(--line)}
+.cc{position:relative}
+.cc .bar{position:absolute;left:0;right:0;bottom:0;height:0;border-radius:4px 4px 1px 1px;background:var(--cob);transition:height .7s cubic-bezier(.3,1.2,.5,1),background .35s}
+.cc .nd{position:absolute;left:-1px;right:-1px;border-top:2px dashed var(--ink);opacity:0;transition:opacity .3s;z-index:2}
+.cvs:not(.c0) .cc .nd{opacity:.75}
+.cc.bad .bar{background:var(--bad)}
+.cc.bad .bar::after{content:"";position:absolute;left:0;right:0;bottom:100%;height:var(--gh,0);border:1.5px dashed var(--bad);border-bottom:0;background:var(--badz);border-radius:4px 4px 0 0}
+.cc.fix .bar{background:var(--ok)}
+.cc small{position:absolute;top:100%;left:50%;transform:translateX(-50%);margin-top:3px;font-size:10px;color:var(--mute);white-space:nowrap}
+.cc:nth-child(odd) small{visibility:hidden}
+.gap{position:absolute;top:-24px;z-index:3;font:600 11.5px Inter,sans-serif;background:var(--bad);color:#fff;padding:3px 8px;border-radius:99px;white-space:nowrap;opacity:0;transform:translateY(6px) scale(.9);transition:opacity .3s .5s,transform .3s .5s;pointer-events:none}
+.gap.g1{left:21%}.gap.g2{left:61%}
+.cvs.c1 .gap{opacity:1;transform:none}
+.sgs{display:grid;gap:8px;margin-top:30px;min-height:104px}
+.sgc{display:flex;align-items:center;gap:10px;border:1px solid var(--line);border-left:4px solid var(--cob);border-radius:10px;padding:8px 10px;font-size:13.5px;line-height:1.3;background:var(--bg);opacity:0;transform:translateX(30px);transition:opacity .4s,transform .45s cubic-bezier(.3,1.3,.5,1),border-color .3s}
+.sgc.d1{transition-delay:.25s}
+.sgc p{margin:0;flex:1}.sgc p small{display:block;color:var(--mute);font-size:12px}
+.sgc .ap{font:600 12px Inter,sans-serif;background:var(--cob);color:#fff;border-radius:8px;padding:6px 10px;white-space:nowrap;transition:background .3s}
+.cvs.c2 .sgc,.cvs.c3 .sgc{opacity:1;transform:none}
+.cvs.c3 .sgc{border-left-color:var(--ok)}
+.cvs.c3 .sgc .ap{background:var(--ok)}
+.cvs.c3 .sgc .ap::before{content:"✓ "}
+.okb{position:absolute;left:50%;top:44%;z-index:4;font:600 clamp(14px,2.2vw,18px) Inter,sans-serif;background:var(--ok);color:#fff;padding:10px 18px;border-radius:12px;box-shadow:0 14px 30px -12px rgba(15,122,67,.6);white-space:nowrap;opacity:0;transform:translate(-50%,-50%) scale(.6);transition:opacity .3s .4s,transform .45s cubic-bezier(.3,1.6,.5,1) .4s;pointer-events:none}
+.cvs.c3 .okb{opacity:1;transform:translate(-50%,-50%)}
+@media(max-width:860px){.story4 .sgrid{gap:10px}.cvs{padding:12px 12px 10px}.cvb{height:clamp(110px,22vh,180px)}.sgs{margin-top:26px;min-height:96px}.sgc{font-size:12.5px;padding:7px 9px}.gap{font-size:10.5px;padding:2px 6px}}
+
 /* ---------- seção: mural ---------- */
 .story3{position:relative;height:290vh;background:var(--zone)}
 .mscene{position:relative;width:100%;max-width:560px;margin:0 auto;aspect-ratio:4/3.3;max-height:64vh}
@@ -347,6 +385,31 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-betw
 </section>
 
 
+<!-- ---------- história 4: cobertura hora a hora ---------- -->
+<section class="story4" id="cobertura" aria-label="Cobertura hora a hora">
+<div class="stick"><div class="sgrid">
+<div>
+<div class="steps-t" id="st4">
+<div class="st" data-st="0"><span class="k">Cobertura hora a hora</span><h2>Quantas pessoas estão no caixa em cada hora</h2><p>A ferramenta cruza turnos, folgas e horário de almoço de toda a equipe.</p></div>
+<div class="st" data-st="1"><span class="k">Onde falta gente</span><h2>Almoço e horário de pico descobertos</h2><p>Você define o mínimo de cada faixa do dia. O vermelho mostra a hora exata em que vai faltar gente.</p></div>
+<div class="st" data-st="2"><span class="k">Sugestões prontas</span><h2>Ajustes que resolvem sem contratar</h2><p>Trocar o almoço ou o turno de alguém. Um toque em "Aplicar" e a escala se refaz.</p></div>
+<div class="st" data-st="3"><span class="k">Resolvido</span><h2>Loja coberta das 8h às 22h</h2><p>Com a mesma equipe e dentro da regra 5x2.</p></div>
+</div>
+<div class="prog" id="pg4" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+</div>
+<div class="cvs c0" id="cvs" aria-hidden="true">
+ <div class="cvh"><b>Caixa · sábado 19/12</b><span class="cvst" id="cvst">5 pessoas · 8h às 22h</span></div>
+ <div class="cvlg"><span>Pessoas trabalhando</span><span class="m">Mínimo da faixa</span></div>
+ <div class="cvb" id="cvb"><span class="gap g1">Falta 1 · almoço</span><span class="gap g2">Falta 1 · pico</span></div>
+ <div class="sgs">
+  <div class="sgc"><p>Escalonar o almoço da Carla<small>12:00 → 13:30</small></p><span class="ap">Aplicar</span></div>
+  <div class="sgc d1"><p>Diego para o turno intermediário<small>08:00–17:00 → 10:30–19:30</small></p><span class="ap">Aplicar</span></div>
+ </div>
+ <div class="okb">✓ Resolvido sem contratar</div>
+</div>
+</div><div class="hint" aria-hidden="true">Continue rolando<i></i></div></div>
+</section>
+
 <!-- ---------- história 3: mural ---------- -->
 <section class="story3" id="mural" aria-label="A escala no mural dos colaboradores">
 <div class="stick"><div class="sgrid">
@@ -454,7 +517,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-betw
 <div class="vs">
 <div class="rv"><h3>Planilha na mão</h3><p class="px">Grátis, mas custa horas</p><ul><li>Montar e refazer a cada falta ou troca</li><li>Fácil esquecer domingo, feriado ou a 2ª folga</li><li>Não mostra onde vai faltar gente nem quanto custa</li></ul></div>
 <div class="rv d1"><h3>Consultoria ou escritório</h3><p class="px">Bom, mas caro e lento</p><ul><li>Cobrado por projeto ou por hora</li><li>Depende da agenda de outra pessoa</li><li>Cada mudança na equipe vira um novo pedido</li></ul></div>
-<div class="us rv d2"><h3>Escala 5x2</h3><p class="px">R$ <span data-promo-val>29,90</span>/mês, equipe ilimitada</p><ul><li>Escala pronta em minutos, com datas e feriados</li><li>Mostra onde falta gente e quanto custa resolver</li><li>Refaz na hora quando alguém sai, entra ou troca folga</li><li>PDF pronto para o mural dos colaboradores, Excel para o contador e WhatsApp para a equipe</li><li>Garantia de 7 dias</li></ul></div>
+<div class="us rv d2"><h3>Escala 5x2</h3><p class="px">R$ <span data-promo-val>29,90</span>/mês, equipe ilimitada</p><ul><li>Escala pronta em minutos, com datas e feriados</li><li>Cobertura hora a hora: mostra a hora exata em que falta gente e sugere como resolver sem contratar</li><li>Mostra quanto custa fechar a escala</li><li>Refaz na hora quando alguém sai, entra ou troca folga</li><li>PDF pronto para o mural dos colaboradores, Excel para o contador e WhatsApp para a equipe</li><li>Garantia de 7 dias</li></ul></div>
 </div>
 </div></section>
 
@@ -467,7 +530,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-betw
 <ul>
 <li>Cadastro da empresa, setores e equipe</li>
 <li>Escala da primeira semana com as datas, para imprimir</li>
-<li>Dias em que falta gente em cada setor</li>
+<li>Dias e horários em que falta gente em cada setor</li>
 <li>Alertas da lei (folgas, domingos, jornada)</li>
 </ul>
 <a class="btn" href="/app#cadastro">Fazer diagnóstico</a>
@@ -479,7 +542,8 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-betw
 <ul>
 <li><strong>Sem limite de funcionários</strong> e de setores</li>
 <li>Escala de 4 semanas com rodízio de domingo e feriados</li>
-<li>Horário de entrada e saída de cada pessoa</li>
+<li>Turnos, horário de entrada, saída e almoço de cada pessoa</li>
+<li>Cobertura hora a hora com sugestões para resolver sem contratar</li>
 <li>PDF pronto para destacar no mural dos colaboradores, planilha do Excel e envio pelo WhatsApp</li>
 <li>Quanto custa fechar a escala e o valor novo da hora</li>
 <li>Dados salvos na sua conta, em qualquer aparelho</li>
@@ -499,6 +563,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-betw
 <h2 class="rv">Perguntas frequentes</h2>
 <details><summary>A ferramenta substitui meu contador ou advogado?</summary><p>Não. Ela organiza a escala e mostra custos e riscos para você decidir mais rápido. Contratos, acordos de compensação e a convenção do seu sindicato devem ser conferidos com seu contador ou advogado trabalhista.</p></details>
 <details><summary>Minha empresa abre aos domingos. Funciona?</summary><p>Sim. Você escolhe se cada pessoa tem 2 folgas na semana (domingo em rodízio) ou domingo fixo + 1 folga. A ferramenta avisa quando alguém fica 3 semanas sem folga no domingo, regra que vale para o comércio.</p></details>
+<details><summary>O que é a cobertura hora a hora?</summary><p>É um gráfico de cada dia mostrando quantas pessoas estão trabalhando em cada meia hora, já descontando folgas e almoço. Você define o mínimo para cada faixa (abertura, almoço, pico, noite) e a ferramenta mostra onde falta gente e sugere trocas de turno ou de horário de almoço que resolvem sem contratar.</p></details>
 <details><summary>Preciso de quantos funcionários para usar?</summary><p>Qualquer quantidade. Funciona bem de 3 a algumas dezenas de pessoas, divididas por setor.</p></details>
 <details><summary>E escalas 12x36 ou de plantão?</summary><p>A ferramenta é feita para a escala 5x2. Regimes especiais como 12x36 dependem de acordo ou convenção coletiva e devem ser tratados com seu contador.</p></details>
 <details><summary>Meus dados ficam seguros?</summary><p>Cada conta só enxerga os próprios dados. Usamos as informações apenas para montar a sua escala. Veja a <a href="/privacidade">Política de Privacidade</a> e os <a href="/termos">Termos de Uso</a>.</p></details>
@@ -627,6 +692,19 @@ aplicar2(0);
 const story2=document.getElementById('envio');
 
 
+// ---- história 4: cobertura
+const st4=[...document.querySelectorAll('#st4 .st')],pg4=[...document.querySelectorAll('#pg4 i')],cvs=document.getElementById('cvs'),cvb=document.getElementById('cvb'),cvst=document.getElementById('cvst');
+const CV_NEED=[1,1,1,2,2,2,1,1,1,3,3,1,1,1],CV_A=[2,2,2,1,1,2,3,3,3,2,2,2,2,1],CV_B=[1,1,2,2,2,2,3,3,3,3,3,2,2,1],CV_MX=4;
+const cvc=CV_NEED.map((n,i)=>{const d=document.createElement('div');d.className='cc';d.innerHTML=`<i class="bar"></i><i class="nd" style="bottom:${n/CV_MX*100}%"></i><small>${8+i}h</small>`;cvb.appendChild(d);return d;});
+let fase4=-1;
+function aplicar4(f){if(f===fase4)return;fase4=f;st4.forEach((s,i)=>s.classList.toggle('on',i===f));pg4.forEach((b,i)=>b.classList.toggle('on',i<=f));cvs.className='cvs c'+f;
+ const v=f>=2?CV_B:CV_A;
+ cvc.forEach((c,i)=>{const bar=c.firstChild;bar.style.height=(v[i]/CV_MX*100)+'%';const bad=f===1&&v[i]<CV_NEED[i];c.classList.toggle('bad',bad);c.style.setProperty('--gh',bad?((CV_NEED[i]-v[i])/v[i]*100)+'%':'0');c.classList.toggle('fix',f>=2&&CV_B[i]>CV_A[i]);});
+ cvst.textContent=['5 pessoas · 8h às 22h','4 horas descobertas','Aplicando 2 ajustes','0 horas descobertas'][f];}
+cvc.forEach(c=>c.firstChild.style.height='0');
+const story4=document.getElementById('cobertura');
+let cv0=false;
+
 // ---- história 3: mural
 const st3=[...document.querySelectorAll('#st3 .st')],pg3=[...document.querySelectorAll('#pg3 i')],ms=document.getElementById('mscene');
 let fase3=-1;
@@ -650,10 +728,13 @@ function onScroll() {
   const r2 = story2.getBoundingClientRect();
   const p2 = Math.min(1, Math.max(0, -r2.top / (r2.height - vh)));
   aplicar2(p2 < .22 ? 0 : p2 < .48 ? 1 : p2 < .74 ? 2 : 3);
+  const r4 = story4.getBoundingClientRect();
+  const p4 = Math.min(1, Math.max(0, -r4.top / (r4.height - vh)));
+  if (r4.top < vh * .7) { cv0 = true; aplicar4(p4 < .22 ? 0 : p4 < .48 ? 1 : p4 < .74 ? 2 : 3); }
   const r3 = story3.getBoundingClientRect();
   const p3 = Math.min(1, Math.max(0, -r3.top / (r3.height - vh)));
   aplicar3(p3 < .22 ? 0 : p3 < .48 ? 1 : p3 < .74 ? 2 : 3);
-  [[hints[0], p], [hints[1], p3], [hints[2], p2]].forEach(([h, q]) => h && h.classList.toggle('off', q > .9));
+  [[hints[0], p], [hints[1], p4], [hints[2], p3], [hints[3], p2]].forEach(([h, q]) => h && h.classList.toggle('off', q > .9));
   const c = crew.getBoundingClientRect();
   if (c.top < vh && c.bottom > 0) {
     const q = (vh - c.top) / (vh + c.height);
