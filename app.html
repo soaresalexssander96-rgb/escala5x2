@@ -106,6 +106,19 @@ footer{font-size:14px;color:var(--mute)}
 .price s.de{display:block;font-size:16px;color:var(--mute);font-weight:500;margin-bottom:4px}
 .promo{margin:0 0 14px;padding:10px 12px;border-radius:8px;background:var(--zone);color:var(--cobt);font-size:14px;font-weight:600}
 [hidden]{display:none!important}
+.cvsel label{margin:0}.cvsel select{width:auto;min-width:170px}
+.cvfig{position:relative;height:280px;background:var(--card);border:1px solid var(--line);border-radius:12px;margin:6px 0 8px}
+.cvfig>svg{position:absolute;inset:0;width:100%;height:100%;color:var(--ink)}
+.cvcols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;margin-top:18px}
+.cvcols h3{margin-bottom:8px}
+.cvlist{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.cvlist li{padding:9px 12px;border-left:4px solid var(--bad);background:var(--badz);font-size:15px}
+.cvlist li.ok{border-color:var(--ok);background:light-dark(#e6f6ee,#0f2a1c)}
+.sug{display:flex;gap:12px;align-items:center;justify-content:space-between;padding:12px 14px;border:1px solid var(--line);border-radius:10px;background:var(--card);margin-bottom:8px}
+.sug p{margin:0;font-size:15px}.sug small{display:block;color:var(--ok);font-weight:600;margin-top:2px}
+.sug .btn{flex:none;min-height:40px}
+.fxt{width:100%;table-layout:fixed;border-collapse:collapse;font-size:14px;margin-top:4px}.fxt td{padding:3px 3px 3px 0}.fxt input{min-height:40px;padding:6px 4px;width:100%;min-width:0;box-sizing:border-box}.fxt td:last-child{width:44px}
+@media(max-width:860px){.cvcols{grid-template-columns:minmax(0,1fr)}}
 #printArea{display:none}
 @media print{@page{size:A4 landscape;margin:9mm}
 body>*:not(#printArea){display:none!important}
@@ -177,6 +190,16 @@ body>*:not(#printArea){display:none!important}
 <ul class="alerts" id="alerts"></ul>
 </div></section>
 
+<section class="band" id="cobertura"><div class="wrap">
+<h2>Cobertura hora a hora</h2>
+<p class="lead">Quantas pessoas estão trabalhando a cada meia hora, comparado com o mínimo de cada faixa de horário. Barras vermelhas mostram onde vai faltar gente, como no almoço e no pico.</p>
+<div class="bar" id="cvDays" role="tablist"></div>
+<div class="bar cvsel"><label for="cvSec">Setor</label><select id="cvSec"></select><span class="note" id="cvSum"></span></div>
+<div class="fig cvfig"><svg id="cvSvg" role="img" aria-label="Gráfico de pessoas trabalhando por horário"></svg></div>
+<div class="legend"><span><i class="sw" style="background:var(--cob)"></i>Pessoas trabalhando</span><span><i class="sw" style="background:var(--bad)"></i>Abaixo do mínimo</span><span><i class="sw" style="background:transparent;border:0;border-top:2px dashed var(--ink);height:0;vertical-align:middle"></i>Mínimo da faixa</span></div>
+<div class="cvcols"><div><h3>Horários com falta de gente</h3><ul class="cvlist" id="cvProb"></ul></div><div><h3>Como resolver sem contratar</h3><div id="cvSug"></div></div></div>
+</div></section>
+
 <section class="band zone"><div class="wrap">
 <h2>Quanto custa fechar a escala</h2>
 <p class="lead">Quando falta gente em algum dia, há dois caminhos. Os valores são estimativas mensais da média das 4 semanas.</p>
@@ -198,6 +221,8 @@ body>*:not(#printArea){display:none!important}
 <label>Dias de funcionamento</label><div class="days" id="open" style="margin-bottom:12px"></div>
 <div class="row">
 <div><label for="inicio">Início da escala</label><input id="inicio" type="date"></div>
+<div><label for="abre">Abre às</label><input id="abre" type="time"></div>
+<div><label for="fecha">Fecha às</label><input id="fecha" type="time"></div>
 <div><label for="daily">Horas por dia</label><input id="daily" type="number" step="0.1" min="1" max="12"></div>
 <div><label for="limit">Limite semanal</label><select id="limit"><option value="42">42h (dez/2026)</option><option value="40">40h (dez/2027)</option></select></div>
 <div><label for="interv">Intervalo de almoço (min)</label><input id="interv" type="number" step="5" min="15" max="120"></div>
@@ -236,7 +261,7 @@ body>*:not(#printArea){display:none!important}
 <h1 id="payT">Libere a escala completa</h1>
 <div class="price" data-preco>R$ 97,00<small>/mês</small></div>
 <p class="promo" data-promo-nota hidden></p>
-<ul><li>Escala de 4 semanas com rodízio de domingo e feriados</li><li>Imprimir ou salvar em PDF, planilha do Excel e envio pelo WhatsApp</li><li>Quanto custa fechar a escala e o valor novo da hora</li><li>Sem limite de funcionários</li><li>Garantia de 7 dias e cancelamento quando quiser</li></ul>
+<ul><li>Escala de 4 semanas com rodízio de domingo e feriados</li><li>Imprimir ou salvar em PDF, planilha do Excel e envio pelo WhatsApp</li><li>Cobertura hora a hora com sugestões para resolver sem contratar</li><li>Quanto custa fechar a escala e o valor novo da hora</li><li>Sem limite de funcionários</li><li>Garantia de 7 dias e cancelamento quando quiser</li></ul>
 <form id="formPay" novalidate>
 <div><label for="pNome">Nome completo ou razão social</label><input id="pNome" autocomplete="name" required></div>
 <div><label for="pDoc">CPF ou CNPJ</label><input id="pDoc" inputmode="numeric" required></div>
@@ -287,17 +312,17 @@ const hfmt=h=>{const m=Math.round(h*60);return Math.floor(m/60)+'h'+(m%60?String
 
 function sample(){
   const s1=uid(),s2=uid(),s3=uid();
-  const mk=(n,r,sec,sal)=>({id:uid(),name:n,role:r,sec,sal,fix:-1});
-  return {empresa:'Mercado Bom Preço',inicio:'2026-12-14',mode:'2f',open:[1,1,1,1,1,1,1],daily:8,limit:42,enc:1.8,
+  const mk=(n,r,sec,sal,turno)=>({id:uid(),name:n,role:r,sec,sal,fix:-1,turno:turno||'A'});
+  return {empresa:'Mercado Bom Preço',inicio:'2026-12-14',abre:'08:00',fecha:'22:00',mode:'2f',open:[1,1,1,1,1,1,1],daily:8,limit:42,enc:1.8,
     sectors:[{id:s1,name:'Caixa',min:[3,3,3,3,4,5,2]},{id:s2,name:'Reposição',min:[2,2,2,2,2,4,2]},{id:s3,name:'Açougue',min:[1,1,1,1,1,2,1]}],
-    emps:[mk('Ana Souza','Operadora de caixa',s1,1900),mk('Bruno Lima','Operador de caixa',s1,1900),mk('Carla Dias','Operadora de caixa',s1,1900),mk('Diego Alves','Operador de caixa',s1,1900),mk('Elaine Rocha','Fiscal de caixa',s1,2300),
-      mk('Fábio Nunes','Repositor',s2,1850),mk('Gabriel Costa','Repositor',s2,1850),mk('Helena Prado','Repositora',s2,1850),
-      mk('João Pires','Açougueiro',s3,2600),mk('Kátia Ramos','Açougueira',s3,2400)],ov:{}};
+    emps:[mk('Ana Souza','Operadora de caixa',s1,1900,'A'),mk('Bruno Lima','Operador de caixa',s1,1900,'A'),mk('Carla Dias','Operadora de caixa',s1,1900,'F'),mk('Diego Alves','Operador de caixa',s1,1900,'F'),mk('Elaine Rocha','Fiscal de caixa',s1,2300,'I'),
+      mk('Fábio Nunes','Repositor',s2,1850,'A'),mk('Gabriel Costa','Repositor',s2,1850,'I'),mk('Helena Prado','Repositora',s2,1850,'F'),
+      mk('João Pires','Açougueiro',s3,2600,'A'),mk('Kátia Ramos','Açougueira',s3,2400,'F')],ov:{}};
 }
 let S;
 try{S=JSON.parse(localStorage.getItem('escala5x2'))}catch(e){}
 if(!S||!S.sectors)S=sample();
-S.inicio=S.inicio||'2026-12-14';
+S.inicio=S.inicio||'2026-12-14';S.abre=S.abre||'08:00';S.fecha=S.fecha||'22:00';
 let W=0;
 const save=()=>{try{localStorage.setItem('escala5x2',JSON.stringify(S))}catch(e){};if(window.onSave)window.onSave(S)};
 
@@ -320,6 +345,7 @@ function build(){
           for(let d=0;d<7;d++){
             if(!S.open[d]||off[e.id].has(d)||(d===6&&md(e)==='dom'))continue;
             let s=sur(d)*10;
+            s-=6*es.filter(o=>o!==e&&tk(o)===tk(e)&&off[o.id].has(d)).length;
             if(off[e.id].has((d+6)%7)||off[e.id].has((d+1)%7))s+=3;
             if(d===6)s-=1;
             if(s>bs){bs=s;best=d}
@@ -382,7 +408,7 @@ function render(){
     const es=S.emps.filter(e=>e.sec===sec.id);
     h+=`<tr class="sec"><td colspan="8">${esc(sec.name||'Setor')} · ${es.length} pessoa(s)</td></tr>`;
     es.forEach(e=>{
-      h+=`<tr><td class="nm">${esc(e.name||'Sem nome')}<small>${md(e)==='dom'?'Dom + 1 folga':'2 folgas'}</small></td>`+D.map((_,d)=>{
+      h+=`<tr><td class="nm">${esc(e.name||'Sem nome')}<small>${esc(TN[tk(e)])} ${turno(e)}</small></td>`+D.map((_,d)=>{
         if(!S.open[d])return `<td class="${d===6?'dom':''}"><button class="cell shut" disabled aria-label="Fechado, folga">Folga</button></td>`;
         const o=off[e.id]&&off[e.id].has(d);
         return `<td class="${d===6?'dom':''}"><button class="cell ${o?'off':''}" data-e="${esc(e.id)}" data-d="${d}" aria-label="${esc(e.name)} ${D[d]}: ${o?'folga':'trabalha'}">${o?'Folga':hfmt(S.daily)}</button></td>`;
@@ -410,12 +436,13 @@ function render(){
   document.getElementById('hours').innerHTML=`<thead><tr><th>Colaborador</th><th class="n">Salário</th><th class="n">Hora hoje (÷220)</th><th class="n">Hora nova (÷${div})</th><th class="n">Hora extra 50%</th></tr></thead><tbody>`+
    S.emps.map(e=>{const s=+e.sal||0;tot0+=s;const v=x=>window.PRO?brl2(x):'<span style="filter:blur(5px)">R$ 00,00</span>';return `<tr><td>${esc(e.name||'Sem nome')}</td><td class="n">${brl2(s)}</td><td class="n">${brl2(s/220)}</td><td class="n">${v(s/div)}</td><td class="n">${v(s/div*1.5)}</td></tr>`}).join('')+
    (window.PRO?`</tbody><tfoot><tr><td colspan="5" class="note">A hora fica ${((220/div-1)*100).toFixed(1).replace('.',',')}% mais cara. Folha mensal atual: ${brl(tot0)}.</td></tr></tfoot>`:`</tbody><tfoot><tr><td colspan="5" class="note">Os valores novos da hora e da hora extra ficam disponíveis na assinatura.</td></tr></tfoot>`);
-  window._last={weeks,A};
+  window._last={weeks,A};renderCV();
 }
 
 function renderForms(){
   document.getElementById('emp').value=S.empresa||'';
   document.getElementById('daily').value=S.daily;
+  document.getElementById('abre').value=S.abre||'08:00';document.getElementById('fecha').value=S.fecha||'22:00';
   document.getElementById('inicio').value=isoD(segunda(S.inicio));
   document.getElementById('limit').value=String(S.limit);
   document.getElementById('enc').value=S.enc;
@@ -423,14 +450,19 @@ function renderForms(){
   document.getElementById('mode').value=S.mode||'2f';
   document.getElementById('open').innerHTML=D.map((d,i)=>`<button class="day" data-o="${i}" aria-pressed="${!!S.open[i]}">${d}</button>`).join('');
   document.getElementById('secs').innerHTML=S.sectors.map(s=>`<div class="item"><div class="ihead"><div><label>Setor</label><input data-s="${esc(s.id)}" data-f="name" value="${esc(s.name)}"></div><button class="x" data-rs="${esc(s.id)}" aria-label="Remover setor">×</button></div>
-   <label style="margin-top:10px">Mínimo de pessoas trabalhando</label><div class="mins">${D.map((d,i)=>`<div><label>${d}</label><input type="number" min="0" inputmode="numeric" data-s="${esc(s.id)}" data-m="${i}" value="${esc(s.min[i])}"></div>`).join('')}</div></div>`).join('')||'<p class="note">Nenhum setor ainda.</p>';
+   <label style="margin-top:10px">Mínimo de pessoas trabalhando</label><div class="mins">${D.map((d,i)=>`<div><label>${d}</label><input type="number" min="0" inputmode="numeric" data-s="${esc(s.id)}" data-m="${i}" value="${esc(s.min[i])}"></div>`).join('')}</div>
+   <label style="margin-top:12px">Mínimo ao mesmo tempo, por faixa de horário${Array.isArray(s.faixas)?'':' (sugerido)'}</label>
+   <table class="fxt"><tbody>${faixasDe(s).map((z,i)=>`<tr><td><input aria-label="Nome da faixa" data-fx="${esc(s.id)}" data-i="${i}" data-k="nome" value="${esc(z.nome)}"></td><td><input type="time" aria-label="Início" data-fx="${esc(s.id)}" data-i="${i}" data-k="ini" value="${esc(z.ini)}"></td><td><input type="time" aria-label="Fim" data-fx="${esc(s.id)}" data-i="${i}" data-k="fim" value="${esc(z.fim)}"></td><td style="width:64px"><input type="number" min="0" inputmode="numeric" aria-label="Mínimo" data-fx="${esc(s.id)}" data-i="${i}" data-k="min" value="${esc(z.min)}"></td><td><button class="x" data-rfx="${esc(s.id)}|${i}" aria-label="Remover faixa">×</button></td></tr>`).join('')}</tbody></table>
+   <div class="bar" style="margin:8px 0 0"><button class="btn" data-afx="${esc(s.id)}">+ Faixa</button><button class="btn" data-pfx="${esc(s.id)}">Restaurar sugeridas</button></div></div>`).join('')||'<p class="note">Nenhum setor ainda.</p>';
   const opt=id=>S.sectors.map(s=>`<option value="${esc(s.id)}" ${s.id===id?'selected':''}>${esc(s.name)}</option>`).join('');
   document.getElementById('emps').innerHTML=S.emps.map(e=>`<div class="item"><div class="ihead"><div><label>Nome</label><input data-e="${esc(e.id)}" data-f="name" value="${esc(e.name)}"></div><button class="x" data-re="${esc(e.id)}" aria-label="Remover colaborador">×</button></div>
    <div class="row" style="margin:10px 0 0"><div><label>Cargo</label><input data-e="${esc(e.id)}" data-f="role" value="${esc(e.role)}"></div>
    <div><label>Setor</label><select data-e="${esc(e.id)}" data-f="sec"><option value="">—</option>${opt(e.sec)}</select></div>
    <div><label>Salário (R$)</label><input type="number" min="0" step="50" inputmode="decimal" data-e="${esc(e.id)}" data-f="sal" value="${esc(e.sal)}"></div>
    <div><label>Tipo de folga</label><select data-e="${esc(e.id)}" data-f="mode">${[['p','Padrão da empresa'],['2f','2 folgas na semana'],['dom','Domingo + 1 folga']].map(([v,l])=>`<option value="${v}" ${(e.mode||'p')===v?'selected':''}>${l}</option>`).join('')}</select></div>
-   <div><label>Entrada</label><input type="time" data-e="${esc(e.id)}" data-f="ent" value="${esc(e.ent||'08:00')}"></div>
+   <div><label>Turno</label><select data-e="${esc(e.id)}" data-f="turno">${['A','I','F','C'].map(k=>`<option value="${k}" ${tk(e)===k?'selected':''}>${k==='C'?'Personalizado':esc(tLabel(k))}</option>`).join('')}</select></div>
+   ${tk(e)==='C'?`<div><label>Entrada</label><input type="time" data-e="${esc(e.id)}" data-f="ent" value="${esc(e.ent||S.abre||'08:00')}"></div>`:''}
+   <div><label>Almoço às</label><input type="time" data-e="${esc(e.id)}" data-f="alm" value="${esc(e.alm||(almDe(e)!=null?fmtMin(almDe(e)):''))}"></div>
    <div><label>Folga fixa</label><select data-e="${esc(e.id)}" data-f="fix"><option value="-1">Automática</option>${D.map((d,i)=>`<option value="${i}" ${+e.fix===i?'selected':''}>${d}</option>`).join('')}</select></div></div></div>`).join('')||'<p class="note">Nenhum colaborador ainda.</p>';
 }
 
@@ -438,6 +470,11 @@ const upd=(clearOv)=>{if(clearOv)S.ov={};save();render()};
 document.addEventListener('click',ev=>{
   const pz=ev.target.closest('[data-pay]');if(pz){if(window.paywall)window.paywall();return}
   const t=ev.target.closest('button');if(!t)return;
+  if(t.dataset.cvd!==undefined){CV.d=+t.dataset.cvd;renderCV();return}
+  if(t.dataset.ap){const [id,tipo,v]=t.dataset.ap.split('|'),e=S.emps.find(x=>x.id===id);if(!e)return;if(tipo==='turno'){e.turno=v;e.alm=undefined}else e.alm=v;renderForms();upd();return}
+  if(t.dataset.afx){const s=S.sectors.find(x=>x.id===t.dataset.afx);if(!s)return;s.faixas=faixasDe(s).map(z=>({...z}));const l=s.faixas[s.faixas.length-1];s.faixas.push({nome:'Nova faixa',ini:l?l.fim:(S.abre||'08:00'),fim:S.fecha||'22:00',min:1});renderForms();upd();return}
+  if(t.dataset.rfx){const [id,i]=t.dataset.rfx.split('|'),s=S.sectors.find(x=>x.id===id);if(!s)return;s.faixas=faixasDe(s).map(z=>({...z}));s.faixas.splice(+i,1);if(!s.faixas.length)delete s.faixas;renderForms();upd();return}
+  if(t.dataset.pfx){const s=S.sectors.find(x=>x.id===t.dataset.pfx);if(s){delete s.faixas;renderForms();upd()}return}
   if(t.dataset.w){if(t.dataset.lock){if(window.paywall)window.paywall();return}W=+t.dataset.w;render();return}
   if(t.classList.contains('cell')&&t.dataset.e){
     const off=new Set(window._last.weeks[W][t.dataset.e]),d=+t.dataset.d;
@@ -450,7 +487,7 @@ document.addEventListener('click',ev=>{
   if(t.id==='addEmp'){S.emps.push({id:uid(),name:'',role:'',sec:S.sectors[0]?S.sectors[0].id:'',sal:1800,fix:-1});renderForms();upd(true);return}
   if(t.id==='reauto'){upd(true);return}
   if(t.id==='sample'){S=sample();W=0;renderForms();upd();return}
-  if(t.id==='clear'){S={empresa:'',inicio:'2026-12-14',mode:'2f',open:[1,1,1,1,1,1,1],daily:8,limit:42,enc:1.8,sectors:[],emps:[],ov:{}};W=0;renderForms();upd();return}
+  if(t.id==='clear'){S={empresa:'',inicio:'2026-12-14',abre:'08:00',fecha:'22:00',mode:'2f',open:[1,1,1,1,1,1,1],daily:8,limit:42,enc:1.8,sectors:[],emps:[],ov:{}};W=0;renderForms();upd();return}
   if(t.id==='print'){doPrint();return}
   if(t.id==='csv'){if(!window.PRO){if(window.paywall)window.paywall();return}doCSV();return}
   if(t.id==='wa'){if(!window.PRO){if(window.paywall)window.paywall();return}doWA();return}
@@ -468,6 +505,9 @@ document.addEventListener('click',ev=>{
 document.addEventListener('input',ev=>{
   const t=ev.target;
   if(t.id==='emp'){S.empresa=t.value;save();return}
+  if(t.id==='abre'||t.id==='fecha'){if(/^\d{2}:\d{2}$/.test(t.value)){S[t.id]=t.value;upd()}return}
+  if(t.dataset.fx){const s=S.sectors.find(x=>x.id===t.dataset.fx);if(!s)return;if(!Array.isArray(s.faixas)||!s.faixas.length)s.faixas=faixasDe(s).map(z=>({...z}));const z=s.faixas[+t.dataset.i];if(!z)return;
+    if(t.dataset.k==='min')z.min=Math.max(0,+t.value||0);else if(t.dataset.k==='nome')z.nome=t.value;else if(/^\d{2}:\d{2}$/.test(t.value))z[t.dataset.k]=t.value;save();render();return}
   if(t.id==='daily'){S.daily=Math.max(1,+t.value||8);upd();return}
   if(t.id==='enc'){S.enc=Math.max(1,+t.value||1.8);upd();return}
   if(t.id==='interv'){S.interv=Math.min(120,Math.max(15,+t.value||60));save();return}
@@ -475,14 +515,98 @@ document.addEventListener('input',ev=>{
     if(t.dataset.m!==undefined)s.min[+t.dataset.m]=Math.max(0,+t.value||0);else{s.name=t.value;document.querySelectorAll(`option[value="${CSS.escape(s.id)}"]`).forEach(o=>o.textContent=s.name)}
     upd(t.dataset.m!==undefined);return}
   if(t.dataset.e&&t.dataset.f){const e=S.emps.find(x=>x.id===t.dataset.e);if(!e)return;const f=t.dataset.f;
-    e[f]=(f==='sal'||f==='fix')?+t.value:t.value;upd(f==='sec'||f==='fix'||f==='mode');}
+    e[f]=(f==='sal'||f==='fix')?+t.value:t.value;if(f==='turno'){e.alm=undefined}upd(f==='sec'||f==='fix'||f==='mode');if(f==='turno')renderForms();}
 });
 document.addEventListener('keydown',ev=>{if(ev.key==='Enter'&&ev.target.matches&&ev.target.matches('.kpi[data-pay]')&&window.paywall)window.paywall()});
-document.addEventListener('change',ev=>{if(ev.target.id==='inicio'){S.inicio=ev.target.value||'2026-12-14';W=0;upd(true);return}if(ev.target.id==='limit'){S.limit=+ev.target.value;upd()}if(ev.target.id==='mode'){S.mode=ev.target.value;upd(true)}});
+document.addEventListener('change',ev=>{if(ev.target.id==='cvSec'){CV.sec=ev.target.value;renderCV();return}if(ev.target.id==='inicio'){S.inicio=ev.target.value||'2026-12-14';W=0;upd(true);return}if(ev.target.id==='limit'){S.limit=+ev.target.value;upd()}if(ev.target.id==='mode'){S.mode=ev.target.value;upd(true)}});
 const toMin=t=>{const m=/^(\d{1,2}):(\d{2})$/.exec(t||'');return m?(+m[1])*60+(+m[2]):480};
 const fmtMin=m=>{m=((Math.round(m)%1440)+1440)%1440;return String(Math.floor(m/60)).padStart(2,'0')+':'+String(m%60).padStart(2,'0')};
 const intervalo=()=>S.daily>6?(+S.interv||60):S.daily>4?15:0;
-const turno=e=>{const a=toMin(e.ent||'08:00');return fmtMin(a)+'–'+fmtMin(a+S.daily*60+intervalo())};
+const TN={A:'Abertura',I:'Intermediário',F:'Fechamento',C:'Personalizado'};
+const dur=()=>Math.round(S.daily*60)+intervalo();
+const tStart=k=>{const a=toMin(S.abre||'08:00'),f=toMin(S.fecha||'22:00'),fs=Math.max(a,f-dur());return k==='A'?a:k==='F'?fs:Math.round(((a+fs)/2)/30)*30};
+const tk=e=>e.turno||((e.ent&&e.ent!==(S.abre||'08:00'))?'C':'A');
+const inicioDe=e=>tk(e)==='C'?toMin(e.ent||S.abre||'08:00'):tStart(tk(e));
+const almDe=e=>{const iv=intervalo();if(!iv)return null;if(e.alm)return toMin(e.alm);return inicioDe(e)+(S.daily>6?240:Math.floor(S.daily*30))};
+const turno=e=>{const a=inicioDe(e);return fmtMin(a)+'–'+fmtMin(a+dur())};
+const tLabel=k=>{const a=tStart(k);return TN[k]+' ('+fmtMin(a)+'–'+fmtMin(a+dur())+')'};
+function faixasDe(sec){
+  if(Array.isArray(sec.faixas)&&sec.faixas.length)return sec.faixas;
+  const a=toMin(S.abre||'08:00'),f=toMin(S.fecha||'22:00');if(f<=a)return [];
+  const mx=Math.max(1,...[0,1,2,3,4].map(i=>+sec.min[i]||0)),lo=Math.max(1,Math.round(mx/3)),hi=Math.max(1,Math.round(mx/2));
+  const nm={660:'Almoço',840:'Tarde',1020:'Pico',1140:'Noite'};
+  const pts=[a,...[660,840,1020,1140].filter(c=>c>a&&c<f),f],out=[];
+  for(let i=0;i<pts.length-1;i++){const n=i===0?'Abertura':(nm[pts[i]]||'Faixa');out.push({nome:n,ini:fmtMin(pts[i]),fim:fmtMin(pts[i+1]),min:(n==='Almoço'||n==='Pico')?hi:lo})}
+  return out;
+}
+const CV={d:null,sec:null};
+function cobertura(w,d,sec){
+  const a=toMin(S.abre||'08:00'),f=toMin(S.fecha||'22:00');if(f<=a||!S.open[d]||!window._last)return null;
+  const es=S.emps.filter(e=>e.sec===sec.id&&!offDe(w,e).has(d)),fx=faixasDe(sec),iv=intervalo(),D_=dur(),out=[];
+  const pre=es.map(e=>{const st=inicioDe(e);return[st,st+D_,almDe(e)]});
+  for(let t=a;t<f;t+=30){const m=t+15;let have=0;
+    pre.forEach(([st,en,al])=>{if(m>=st&&m<en&&!(al!=null&&m>=al&&m<al+iv))have++});
+    const z=fx.find(z=>m>=toMin(z.ini)&&m<toMin(z.fim));out.push({t,have,need:z?(+z.min||0):0,fz:z?z.nome:''})}
+  return out;
+}
+const falta=(w,sec)=>{let g=0;for(let d=0;d<7;d++){const c=cobertura(w,d,sec);if(c)c.forEach(x=>g+=Math.max(0,x.need-x.have))}return g};
+function sugestoes(w,sec){
+  const base=falta(w,sec);if(!base)return {base,list:[]};
+  const res=[],es=S.emps.filter(e=>e.sec===sec.id),iv=intervalo();
+  es.forEach(e=>{
+    const ot=e.turno,oa=e.alm,oe=e.ent;
+    ['A','I','F'].forEach(k=>{if(k===tk(e))return;e.turno=k;e.alm=undefined;const g=falta(w,sec);if(g<base)res.push({e,tipo:'turno',v:k,g});e.turno=ot;e.alm=oa;e.ent=oe});
+    if(iv){const st=inicioDe(e),en=st+dur(),cur=almDe(e);
+      for(let t=st+120;t<=en-iv-120;t+=30){if(t===cur)continue;e.alm=fmtMin(t);const g=falta(w,sec);if(g<base)res.push({e,tipo:'alm',v:fmtMin(t),g})}
+      e.alm=oa}
+  });
+  res.sort((x,y)=>x.g-y.g);const vist=new Set(),list=[];
+  for(const r of res){if(vist.has(r.e.id))continue;vist.add(r.e.id);list.push(r);if(list.length>=3)break}
+  return {base,list};
+}
+function renderCV(){
+  const days=document.getElementById('cvDays'),sel=document.getElementById('cvSec');if(!days||!window._last)return;
+  if(!S.sectors.length){days.innerHTML='';sel.innerHTML='';document.getElementById('cvSvg').innerHTML='';document.getElementById('cvProb').innerHTML='<li class="ok">Cadastre setores e colaboradores para ver a cobertura.</li>';document.getElementById('cvSug').innerHTML='';return}
+  if(!CV.sec||!S.sectors.some(x=>x.id===CV.sec))CV.sec=S.sectors[0].id;
+  const sec=S.sectors.find(x=>x.id===CV.sec);
+  if(CV.d==null||!S.open[CV.d]){CV.d=S.open.findIndex(Boolean);if(CV.d<0)CV.d=0}
+  sel.innerHTML=S.sectors.map(x=>`<option value="${esc(x.id)}" ${x.id===CV.sec?'selected':''}>${esc(x.name)}</option>`).join('');
+  const covs=D.map((_,d)=>cobertura(W,d,sec));
+  days.innerHTML=D.map((dd,d)=>{const c=covs[d],bad=c&&c.some(x=>x.have<x.need);return `<button class="tab" data-cvd="${d}" aria-selected="${d===CV.d}" ${S.open[d]?'':'disabled'}>${dd} ${ddmm(dia(W,d))}${bad?' ●':''}</button>`}).join('');
+  [...days.querySelectorAll('button')].forEach(b=>{if(b.textContent.endsWith('●')&&b.getAttribute('aria-selected')!=='true')b.style.color='var(--bad)'});
+  const c=covs[CV.d]||[];
+  const gaps=c.filter(x=>x.have<x.need).length;
+  document.getElementById('cvSum').textContent=c.length?(gaps?`${gaps} meia(s) hora(s) com falta de gente neste dia`:'Cobertura completa neste dia'):'Fechado neste dia';
+  drawCV(c);
+  // problemas da semana
+  const probs=[];
+  covs.forEach((cc,d)=>{if(!cc)return;let i=0;while(i<cc.length){if(cc[i].have<cc[i].need){let j=i,mx=0;const nm=cc[i].fz;while(j<cc.length&&cc[j].have<cc[j].need){mx=Math.max(mx,cc[j].need-cc[j].have);j++}
+    probs.push(`${D[d]} ${ddmm(dia(W,d))} · ${fmtMin(cc[i].t)}–${fmtMin(cc[j-1].t+30)}${nm?' ('+esc(nm)+')':''} · falta${mx>1?'m':''} ${mx}`);i=j}else i++}});
+  document.getElementById('cvProb').innerHTML=probs.length?probs.slice(0,8).map(p=>`<li>${p}</li>`).join('')+(probs.length>8?`<li>e mais ${probs.length-8} horário(s)…</li>`:''):`<li class="ok">Nenhum horário com falta de gente em ${esc(sec.name)} nesta semana.</li>`;
+  // sugestões
+  const box=document.getElementById('cvSug');
+  if(!probs.length){box.innerHTML='<p class="note">Nada a ajustar neste setor.</p>';return}
+  const sg=sugestoes(W,sec);
+  if(!window.PRO){box.innerHTML=`<div class="lockbox" style="min-height:200px"><div class="lk"><div class="sug"><p>Mudar o almoço de ●●●● para ●●:●●</p></div><div class="sug"><p>Passar ●●●● para o turno ●●●●</p></div></div><div class="lkov"><b>${sg.list.length?sg.list.length+' ajuste(s) encontrados':'Veja como resolver'}</b><p>A assinatura mostra quem trocar de turno ou de horário de almoço para fechar esses buracos, e aplica com um toque.</p><button class="btn pri" data-pay>Ver como resolver</button></div></div>`;return}
+  if(!sg.list.length){box.innerHTML='<p class="note">Trocar turnos ou almoços não resolve aqui. Vai ser preciso mais gente nesses horários: veja "Quanto custa fechar a escala".</p>';return}
+  box.innerHTML=sg.list.map(r=>{const nome=esc(r.e.name||'Sem nome'),txt=r.tipo==='turno'?`Passar <b>${nome}</b> para o turno ${esc(tLabel(r.v))}`:`Mudar o almoço de <b>${nome}</b> para ${esc(r.v)}`;
+    const ganho=sg.base-r.g;return `<div class="sug"><p>${txt}<small>Resolve ${ganho} de ${sg.base} meia(s) hora(s) com falta na semana${r.g?'':' (todas)'}</small></p><button class="btn" data-ap="${esc(r.e.id)}|${r.tipo}|${esc(r.v)}">Aplicar</button></div>`}).join('');
+}
+let cvRO=null;
+function drawCV(c){
+  const svg=document.getElementById('cvSvg');if(!svg)return;
+  const draw=()=>{const W_=svg.clientWidth||600,H=svg.clientHeight||280,pl=28,pr=8,pt=12,pb=26,n=c.length;
+    if(!n){svg.innerHTML=`<text x="${W_/2}" y="${H/2}" text-anchor="middle" fill="currentColor" font-size="14">Sem expediente neste dia</text>`;return}
+    const mx=Math.max(2,...c.map(x=>Math.max(x.have,x.need)))+1,bw=(W_-pl-pr)/n,y=v=>pt+(H-pt-pb)*(1-v/mx);let h='';
+    for(let v=0;v<=mx;v++){h+=`<line x1="${pl}" x2="${W_-pr}" y1="${y(v)}" y2="${y(v)}" stroke="currentColor" stroke-opacity=".12"/><text x="${pl-6}" y="${y(v)+4}" text-anchor="end" font-size="11" fill="currentColor" fill-opacity=".6">${v}</text>`}
+    c.forEach((x,i)=>{const bad=x.have<x.need,x0=pl+i*bw+bw*.12,ww=bw*.76,yy=y(x.have);if(bad)h+=`<rect x="${x0}" y="${y(x.need)}" width="${ww}" height="${Math.max(0,yy-y(x.need))}" rx="2" fill="var(--badz)" stroke="var(--bad)" stroke-dasharray="3 2"/>`;h+=`<rect x="${x0}" y="${yy}" width="${ww}" height="${Math.max(0,y(0)-yy)}" rx="2" fill="${bad?'var(--bad)':'var(--cob)'}" opacity="${bad?1:.85}"><title>${fmtMin(x.t)}–${fmtMin(x.t+30)}: ${x.have} trabalhando, mínimo ${x.need}</title></rect>`});
+    let path='';c.forEach((x,i)=>{const X=pl+i*bw,Y=y(x.need);path+=(i?`L${X} ${Y}`:`M${X} ${Y}`)+`L${X+bw} ${Y}`});
+    h+=`<path d="${path}" fill="none" stroke="currentColor" stroke-width="2" stroke-dasharray="5 4"/>`;
+    const step=W_<520?8:4;c.forEach((x,i)=>{if(i%step===0)h+=`<text x="${pl+i*bw}" y="${H-8}" font-size="11" fill="currentColor" fill-opacity=".7">${fmtMin(x.t).replace(':00','h').replace(':30','h30')}</text>`});
+    svg.innerHTML=h};
+  svg._draw=draw;draw();
+  if(!cvRO){cvRO=new ResizeObserver(()=>svg._draw&&svg._draw());cvRO.observe(svg)}
+}
 const offDe=(w,e)=>(window._last.weeks[w][e.id]||new Set());
 function doPrint(){
   const n=window.PRO?4:1,site=location.host||'minhaescala5x2.vercel.app';let h='';
@@ -491,7 +615,7 @@ function doPrint(){
     <table><thead><tr><th>Colaborador</th>${D.map((d,i)=>{const x=dia(w,i),f=feriado(x);return `<th class="${f?'fer':''}">${d} ${ddmm(x)}${f?'<br><small>'+esc(f)+'</small>':''}</th>`}).join('')}</tr></thead><tbody>`;
     S.sectors.forEach(sec=>{const es=S.emps.filter(e=>e.sec===sec.id);if(!es.length)return;
       h+=`<tr class="sec"><td colspan="8">${esc(sec.name)}</td></tr>`;
-      es.forEach(e=>{h+=`<tr><td><b>${esc(e.name||'Sem nome')}</b><br><small>${esc(e.role||'')}</small></td>`+D.map((_,d)=>{if(!S.open[d])return '<td class="off">Fechado</td>';return offDe(w,e).has(d)?'<td class="off">FOLGA</td>':`<td>${turno(e)}</td>`}).join('')+'</tr>'});
+      es.forEach(e=>{h+=`<tr><td><b>${esc(e.name||'Sem nome')}</b><br><small>${esc(e.role||'')}</small></td>`+D.map((_,d)=>{if(!S.open[d])return '<td class="off">Fechado</td>';const al=almDe(e);return offDe(w,e).has(d)?'<td class="off">FOLGA</td>':`<td>${turno(e)}${al!=null?'<br><small>almoço '+fmtMin(al)+'</small>':''}</td>`}).join('')+'</tr>'});
     });
     h+=`</tbody></table><footer><span>Gerada em ${new Date().toLocaleDateString('pt-BR')}${window.PRO?'':' · versão gratuita (1ª semana). As 4 semanas ficam disponíveis na assinatura.'}</span><span>${esc(site)}</span></footer><div class="sig"><span>Responsável</span><span>Ciência do colaborador</span><span>Data</span></div></section>`;
   }
@@ -500,10 +624,10 @@ function doPrint(){
 }
 function nomeArq(ext){return 'escala-'+((S.empresa||'empresa').normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-zA-Z0-9]+/g,'-').toLowerCase())+'-'+isoD(dia(0,0))+'.'+ext}
 function doCSV(){
-  const q=v=>'"'+String(v??'').replace(/"/g,'""')+'"',L=[['Setor','Colaborador','Cargo','Data','Dia','Situação','Entrada','Saída','Feriado'].map(q).join(';')];
+  const q=v=>'"'+String(v??'').replace(/"/g,'""')+'"',L=[['Setor','Colaborador','Cargo','Data','Dia','Situação','Turno','Entrada','Saída','Almoço','Feriado'].map(q).join(';')];
   for(let w=0;w<4;w++)S.sectors.forEach(sec=>S.emps.filter(e=>e.sec===sec.id).forEach(e=>D.forEach((dd,d)=>{
     const x=dia(w,d),off=!S.open[d]||offDe(w,e).has(d),tt=turno(e).split('–');
-    L.push([sec.name,e.name,e.role,x.toLocaleDateString('pt-BR',{timeZone:'UTC'}),dd,!S.open[d]?'Fechado':off?'Folga':'Trabalho',off?'':tt[0],off?'':tt[1],feriado(x)].map(q).join(';'));
+    const al=almDe(e);L.push([sec.name,e.name,e.role,x.toLocaleDateString('pt-BR',{timeZone:'UTC'}),dd,!S.open[d]?'Fechado':off?'Folga':'Trabalho',off?'':TN[tk(e)],off?'':tt[0],off?'':tt[1],off||al==null?'':fmtMin(al),feriado(x)].map(q).join(';'));
   })));
   const b=new Blob(['\ufeff'+L.join('\r\n')],{type:'text/csv;charset=utf-8'}),a=document.createElement('a');
   a.href=URL.createObjectURL(b);a.download=nomeArq('csv');document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},500);
@@ -512,12 +636,12 @@ function doCSV(){
 function doWA(){
   const ini=dia(0,0),fim=dia(3,6),L=[`*Escala ${S.empresa||''}* – ${ddmm(ini)} a ${ddmm(fim)}`.replace('  ',' '),''];
   S.emps.forEach(e=>{const fs=[];for(let w=0;w<4;w++)[...offDe(w,e)].sort().forEach(d=>fs.push(D[d]+' '+ddmm(dia(w,d))));
-    L.push(`*${e.name||'Sem nome'}* (${turno(e)})`,'Folgas: '+(fs.join(', ')||'—'),'')});
+    const al=almDe(e);L.push(`*${e.name||'Sem nome'}* (${turno(e)}${al!=null?', almoço '+fmtMin(al):''})`,'Folgas: '+(fs.join(', ')||'—'),'')});
   L.push('Dúvidas, fale com o responsável.');
   window.open('https://wa.me/?text='+encodeURIComponent(L.join('\n')),'_blank','noopener');
 }
 renderForms();render();
-window.ESC={get:()=>S,set:v=>{if(v&&v.sectors){S=v;S.ov=S.ov||{};S.mode=S.mode||'2f';S.inicio=S.inicio||'2026-12-14';W=0;renderForms();render()}},refresh:()=>{if(!window.PRO)W=0;render()}};
+window.ESC={get:()=>S,set:v=>{if(v&&v.sectors){S=v;S.ov=S.ov||{};S.mode=S.mode||'2f';S.inicio=S.inicio||'2026-12-14';S.abre=S.abre||'08:00';S.fecha=S.fecha||'22:00';CV.sec=null;W=0;renderForms();render()}},refresh:()=>{if(!window.PRO)W=0;render()}};
 }
 </script>
 <script src="/app.js"></script>
