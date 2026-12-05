@@ -102,6 +102,15 @@ footer{font-size:14px;color:var(--mute)}
 .ov.show{display:grid}
 .ov .box{max-height:calc(100vh - 32px);overflow:auto}
 .ov ul{padding-left:20px;margin:0 0 16px}
+.box.wz{width:min(520px,100%)}
+.wz .stp{font:600 13px Inter,sans-serif;color:var(--cobt);margin-bottom:6px}
+.wz form{gap:14px}.wz .two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.wz textarea{width:100%;min-height:96px;font:inherit;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);box-sizing:border-box;resize:vertical}
+.wz .acts2{display:grid;grid-template-columns:1fr 2fr;gap:10px}
+.wz .skip{background:none;border:0;color:var(--mute);text-decoration:underline;cursor:pointer;font-size:14px;padding:10px 0 0;width:100%}
+.ban{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;background:var(--zone);border:1px solid var(--line);border-left:4px solid var(--cob);border-radius:12px;padding:12px 14px;margin-bottom:16px}
+.ban p{margin:0;font-size:15px}.ban p b{display:block}
+.toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--ok);color:#fff;padding:12px 18px;border-radius:12px;font-weight:600;z-index:30;box-shadow:0 10px 30px -10px rgba(0,0,0,.4);max-width:calc(100% - 32px);text-align:center}
 .price{font:600 36px/1 "Space Grotesk",sans-serif;margin:4px 0 12px}.price small{font-size:16px;color:var(--mute)}
 .price s.de{display:block;font-size:16px;color:var(--mute);font-weight:500;margin-bottom:4px}
 .promo{margin:0 0 14px;padding:10px 12px;border-radius:8px;background:var(--zone);color:var(--cobt);font-size:14px;font-weight:600}
@@ -182,6 +191,7 @@ body>*:not(#printArea){display:none!important}
 </div></header>
 
 <section class="band g"><div class="wrap">
+<div class="ban" id="banEx" hidden><p><b>Você está vendo um exemplo (Mercado Bom Preço).</b>Cadastre a sua empresa em 2 passos e a escala é montada na hora.</p><button class="btn pri" id="wzOpen">Cadastrar minha empresa</button></div>
 <div class="kpis" id="kpis"></div>
 <div class="bar" id="tabs" role="tablist"></div>
 <table class="grid" id="grid"></table>
@@ -282,6 +292,33 @@ body>*:not(#printArea){display:none!important}
 <div style="display:grid;gap:10px;margin-top:12px"><button class="btn pri" id="tOk">Aceitar e continuar</button><button class="btn" id="tSair" type="button">Sair</button></div>
 </div></div>
 
+<div class="ov" id="ovWelcome" role="dialog" aria-modal="true" aria-labelledby="wzT"><div class="box wz">
+<div id="wz1">
+<p class="stp">Passo 1 de 2</p>
+<h1 id="wzT">Vamos montar a escala da sua empresa</h1>
+<p>Comece pelo básico. Salários, cargos, turnos e mínimos você ajusta depois.</p>
+<form id="wzF1" novalidate>
+<div><label for="wNome">Nome da empresa</label><input id="wNome" autocomplete="organization" placeholder="Ex.: Mercado Central"></div>
+<div class="two"><div><label for="wAbre">Abre às</label><input id="wAbre" type="time" value="08:00"></div><div><label for="wFecha">Fecha às</label><input id="wFecha" type="time" value="20:00"></div></div>
+<label class="chk"><input type="checkbox" id="wDom" checked> <span>Abre aos domingos</span></label>
+<div><label for="wSec">Setores (separe por vírgula)</label><input id="wSec" placeholder="Ex.: Caixa, Reposição, Açougue" value="Caixa"></div>
+<div id="wMsg" class="msg err" hidden></div>
+<button class="btn pri" type="submit">Próximo</button>
+</form>
+</div>
+<div id="wz2" hidden>
+<p class="stp">Passo 2 de 2</p>
+<h1>Quem trabalha em cada setor?</h1>
+<p>Escreva um nome por linha. Pode colar a lista direto do WhatsApp ou da planilha.</p>
+<form id="wzF2" novalidate>
+<div id="wzSecs" style="display:grid;gap:12px"></div>
+<div id="wMsg2" class="msg err" hidden></div>
+<div class="acts2"><button class="btn" type="button" id="wzBack">Voltar</button><button class="btn pri" type="submit">Gerar minha escala</button></div>
+</form>
+</div>
+<button class="skip" type="button" id="wzSkip">Ver o exemplo primeiro</button>
+</div></div>
+
 <div class="ov" id="ovCancel" role="dialog" aria-modal="true" aria-labelledby="canT"><div class="box">
 <h1 id="canT">Cancelar assinatura?</h1>
 <p id="canTxt">As próximas cobranças serão canceladas. Você continua com acesso até o fim do período já pago.</p>
@@ -313,7 +350,7 @@ const hfmt=h=>{const m=Math.round(h*60);return Math.floor(m/60)+'h'+(m%60?String
 function sample(){
   const s1=uid(),s2=uid(),s3=uid();
   const mk=(n,r,sec,sal,turno)=>({id:uid(),name:n,role:r,sec,sal,fix:-1,turno:turno||'A'});
-  return {empresa:'Mercado Bom Preço',inicio:'2026-12-14',abre:'08:00',fecha:'22:00',mode:'2f',open:[1,1,1,1,1,1,1],daily:8,limit:42,enc:1.8,
+  return {exemplo:true,empresa:'Mercado Bom Preço',inicio:'2026-12-14',abre:'08:00',fecha:'22:00',mode:'2f',open:[1,1,1,1,1,1,1],daily:8,limit:42,enc:1.8,
     sectors:[{id:s1,name:'Caixa',min:[3,3,3,3,4,5,2]},{id:s2,name:'Reposição',min:[2,2,2,2,2,4,2]},{id:s3,name:'Açougue',min:[1,1,1,1,1,2,1]}],
     emps:[mk('Ana Souza','Operadora de caixa',s1,1900,'A'),mk('Bruno Lima','Operador de caixa',s1,1900,'A'),mk('Carla Dias','Operadora de caixa',s1,1900,'F'),mk('Diego Alves','Operador de caixa',s1,1900,'F'),mk('Elaine Rocha','Fiscal de caixa',s1,2300,'I'),
       mk('Fábio Nunes','Repositor',s2,1850,'A'),mk('Gabriel Costa','Repositor',s2,1850,'I'),mk('Helena Prado','Repositora',s2,1850,'F'),
@@ -324,7 +361,7 @@ try{S=JSON.parse(localStorage.getItem('escala5x2'))}catch(e){}
 if(!S||!S.sectors)S=sample();
 S.inicio=S.inicio||'2026-12-14';S.abre=S.abre||'08:00';S.fecha=S.fecha||'22:00';
 let W=0;
-const save=()=>{try{localStorage.setItem('escala5x2',JSON.stringify(S))}catch(e){};if(window.onSave)window.onSave(S)};
+const save=()=>{if(S.exemplo&&S.empresa!=='Mercado Bom Preço')delete S.exemplo;try{localStorage.setItem('escala5x2',JSON.stringify(S))}catch(e){};if(window.onSave)window.onSave(S)};
 
 function build(){
   const res=[],sun={};S.emps.forEach(e=>sun[e.id]=0);
@@ -487,7 +524,7 @@ document.addEventListener('click',ev=>{
   if(t.id==='addEmp'){S.emps.push({id:uid(),name:'',role:'',sec:S.sectors[0]?S.sectors[0].id:'',sal:1800,fix:-1});renderForms();upd(true);return}
   if(t.id==='reauto'){upd(true);return}
   if(t.id==='sample'){S=sample();W=0;renderForms();upd();return}
-  if(t.id==='clear'){S={empresa:'',inicio:'2026-12-14',abre:'08:00',fecha:'22:00',mode:'2f',open:[1,1,1,1,1,1,1],daily:8,limit:42,enc:1.8,sectors:[],emps:[],ov:{}};W=0;renderForms();upd();return}
+  if(t.id==='clear'){S={pular:true,empresa:'',inicio:'2026-12-14',abre:'08:00',fecha:'22:00',mode:'2f',open:[1,1,1,1,1,1,1],daily:8,limit:42,enc:1.8,sectors:[],emps:[],ov:{}};W=0;renderForms();upd();return}
   if(t.id==='print'){doPrint();return}
   if(t.id==='csv'){if(!window.PRO){if(window.paywall)window.paywall();return}doCSV();return}
   if(t.id==='wa'){if(!window.PRO){if(window.paywall)window.paywall();return}doWA();return}
@@ -641,7 +678,44 @@ function doWA(){
   window.open('https://wa.me/?text='+encodeURIComponent(L.join('\n')),'_blank','noopener');
 }
 renderForms();render();
-window.ESC={get:()=>S,set:v=>{if(v&&v.sectors){S=v;S.ov=S.ov||{};S.mode=S.mode||'2f';S.inicio=S.inicio||'2026-12-14';S.abre=S.abre||'08:00';S.fecha=S.fecha||'22:00';CV.sec=null;W=0;renderForms();render()}},refresh:()=>{if(!window.PRO)W=0;render()}};
+
+// ---- boas-vindas: cadastrar a própria empresa
+const isEx=()=>!!(S&&(S.exemplo||S.empresa==='Mercado Bom Preço'));
+const ovW=document.getElementById('ovWelcome'),$w=id=>document.getElementById(id);
+let wzSecNames=[];
+function wzShow(){$w('wz1').hidden=false;$w('wz2').hidden=true;$w('wMsg').hidden=true;
+  if(!isEx()){$w('wNome').value=S.empresa||'';$w('wAbre').value=S.abre||'08:00';$w('wFecha').value=S.fecha||'20:00';}
+  ovW.classList.add('show');setTimeout(()=>$w('wNome').focus(),50);}
+function banUpd(){const b=$w('banEx');if(b)b.hidden=!isEx();}
+function boasVindas(){banUpd();if(!window.DADOS_OK||!window.PRO||!isEx()||S.pular)return;if(document.querySelector('#ovTermos.show'))return;wzShow();}
+$w('wzOpen').onclick=()=>{if(!isEx()&&S.emps&&S.emps.length&&!confirm('Isso substitui a escala atual pelos dados novos. Continuar?'))return;wzShow();};
+$w('wzSkip').onclick=()=>{S.pular=true;save();ovW.classList.remove('show');};
+$w('wzBack').onclick=()=>{$w('wz2').hidden=true;$w('wz1').hidden=false;};
+$w('wzF1').onsubmit=e=>{e.preventDefault();
+  const nome=$w('wNome').value.trim(),m=$w('wMsg');
+  wzSecNames=[...new Set($w('wSec').value.split(/[,;\n]/).map(x=>x.trim()).filter(Boolean))].slice(0,12);
+  if(!nome){m.textContent='Digite o nome da empresa.';m.hidden=false;return}
+  if(!wzSecNames.length)wzSecNames=['Equipe'];
+  if($w('wFecha').value<=$w('wAbre').value){m.textContent='O horário de fechar precisa ser depois do de abrir.';m.hidden=false;return}
+  m.hidden=true;
+  const old=[...document.querySelectorAll('#wzSecs textarea')].reduce((o,t)=>(o[t.dataset.n]=t.value,o),{});
+  $w('wzSecs').innerHTML=wzSecNames.map((n,i)=>`<div><label for="wzt${i}">${esc(n)}</label><textarea id="wzt${i}" data-n="${esc(n)}" placeholder="Maria Silva&#10;João Souza&#10;Ana Lima">${esc(old[n]||'')}</textarea></div>`).join('');
+  $w('wz1').hidden=true;$w('wz2').hidden=false;setTimeout(()=>$w('wzt0').focus(),50);};
+$w('wzF2').onsubmit=e=>{e.preventDefault();
+  const tas=[...document.querySelectorAll('#wzSecs textarea')],m=$w('wMsg2');
+  const lists=tas.map(t=>t.value.split('\n').map(x=>x.replace(/^[\s\-•*\d.)]+/,'').trim()).filter(Boolean).slice(0,200));
+  if(!lists.some(l=>l.length)){m.textContent='Coloque pelo menos um nome.';m.hidden=false;return}
+  m.hidden=true;
+  const dom=$w('wDom').checked,sectors=[],emps=[],T=['A','F','I'];
+  wzSecNames.forEach((n,i)=>{const l=lists[i]||[];if(!l.length)return;const id=uid(),base=Math.max(1,Math.floor(l.length*5/7));
+    sectors.push({id,name:n,min:[base,base,base,base,base,base,dom?base:0]});
+    l.forEach((nm,j)=>emps.push({id:uid(),name:nm,role:'',sec:id,sal:1800,fix:-1,turno:l.length>1?T[j%3]:'A'}));});
+  S={empresa:$w('wNome').value.trim(),inicio:'2026-12-14',abre:$w('wAbre').value,fecha:$w('wFecha').value,mode:'2f',open:[1,1,1,1,1,1,dom?1:0],daily:8,limit:42,enc:1.8,interv:S.interv||60,sectors,emps,ov:{}};
+  CV.sec=null;W=0;renderForms();upd(true);banUpd();ovW.classList.remove('show');
+  const g=document.getElementById('kpis');if(g)g.scrollIntoView({behavior:'smooth',block:'start'});
+  const t=document.createElement('div');t.className='toast';t.setAttribute('role','status');t.textContent=`Escala de ${S.empresa} pronta! Ajuste salários e turnos em "Dados da empresa".`;document.body.appendChild(t);setTimeout(()=>t.remove(),5000);};
+banUpd();
+window.ESC={boasVindas,get:()=>S,set:v=>{if(v&&v.sectors){S=v;S.ov=S.ov||{};S.mode=S.mode||'2f';S.inicio=S.inicio||'2026-12-14';S.abre=S.abre||'08:00';S.fecha=S.fecha||'22:00';CV.sec=null;W=0;renderForms();render();boasVindas()}},refresh:()=>{if(!window.PRO)W=0;render();boasVindas()}};
 }
 </script>
 <script src="/app.js"></script>

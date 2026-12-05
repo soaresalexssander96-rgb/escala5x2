@@ -79,6 +79,7 @@
     if (!user) { show($('auth'), true); show($('tool'), false); show($('acts'), false); return; }
     show($('auth'), false); show($('tool'), true); show($('acts'), true);
     if (aceiteAgora) { aceiteAgora = false; try { await api('/api/aceite', { versao: VERSAO }); } catch (e) {} }
+    window.DADOS_OK = false;
     await carregarPerfil();
     try {
       const d = await fs.collection('empresas').doc(user.uid).get();
@@ -86,6 +87,8 @@
       if (dados && dados.sectors) window.ESC.set(dados);
       else salvar(window.ESC.get());   // primeira vez: guarda o exemplo/rascunho atual na conta
     } catch (e) { $('saved').textContent = 'Não carregou'; }
+    window.DADOS_OK = true;
+    window.ESC.boasVindas();
   }
 
   async function carregarPerfil() {
