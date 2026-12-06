@@ -244,7 +244,7 @@ body>*:not(#printArea){display:none!important}
 </div>
 <div class="panel"><div class="bar" style="justify-content:space-between;margin:0"><h3>Colaboradores</h3><button class="btn" id="addEmp">+ Colaborador</button></div><div id="emps"></div></div>
 </div>
-<div class="bar"><button class="btn" id="sample">Carregar exemplo</button><button class="btn" id="clear">Começar do zero</button></div>
+<div class="bar"><button class="btn pri" id="wzOpen2">Cadastrar minha empresa (2 passos)</button><button class="btn" id="sample">Carregar exemplo</button><button class="btn" id="clear">Começar do zero</button></div>
 <p class="note">O exemplo (Mercado Bom Preço) é fictício.</p>
 </div></section>
 
@@ -680,7 +680,8 @@ function doWA(){
 renderForms();render();
 
 // ---- boas-vindas: cadastrar a própria empresa
-const isEx=()=>!!(S&&(S.exemplo||S.empresa==='Mercado Bom Preço'));
+const EXN=['Ana Souza','Bruno Lima','Carla Dias','Fábio Nunes','João Pires'];
+const isEx=()=>!!(S&&(S.exemplo||S.empresa==='Mercado Bom Preço'||(S.emps||[]).filter(e=>EXN.includes(e.name)).length>=3));
 const ovW=document.getElementById('ovWelcome'),$w=id=>document.getElementById(id);
 let wzSecNames=[];
 function wzShow(){$w('wz1').hidden=false;$w('wz2').hidden=true;$w('wMsg').hidden=true;
@@ -689,6 +690,7 @@ function wzShow(){$w('wz1').hidden=false;$w('wz2').hidden=true;$w('wMsg').hidden
 function banUpd(){const b=$w('banEx');if(b)b.hidden=!isEx();}
 function boasVindas(){banUpd();if(!window.DADOS_OK||!window.PRO||!isEx()||S.pular)return;if(document.querySelector('#ovTermos.show'))return;wzShow();}
 $w('wzOpen').onclick=()=>{if(!isEx()&&S.emps&&S.emps.length&&!confirm('Isso substitui a escala atual pelos dados novos. Continuar?'))return;wzShow();};
+$w('wzOpen2').onclick=()=>$w('wzOpen').onclick();
 $w('wzSkip').onclick=()=>{S.pular=true;save();ovW.classList.remove('show');};
 $w('wzBack').onclick=()=>{$w('wz2').hidden=true;$w('wz1').hidden=false;};
 $w('wzF1').onsubmit=e=>{e.preventDefault();
