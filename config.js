@@ -4,7 +4,7 @@ window.APP_CONFIG = {
   NOME_PRODUTO: 'Escala 5x2',
   NOME_EMPRESA: '',          // razão social ou seu nome completo (deixe '' para mostrar só "Escala 5x2")
   CNPJ: '',                  // quando tiver CNPJ, coloque aqui (ex.: '12.345.678/0001-90')
-  CONTATO_EMAIL: 'financeiros.cobransaas1@gmail.com',         // e-mail de contato (ex.: 'contato@minhaescala5x2.com.br')
+  CONTATO_EMAIL: 'financeiro.cobransaas@gmail.com',         // e-mail de contato (ex.: 'contato@minhaescala5x2.com.br')
   SERVICO_PRECO: '197,00', // "Feito para você": montamos a escala (aparece no site só se WHATSAPP estiver preenchido)
   TERMOS_VERSAO: '2026-12-02', // mude a data sempre que alterar os Termos ou a Privacidade: todos aceitam de novo
   WHATSAPP: '',                              // ex.: '5511999999999' (só números)
