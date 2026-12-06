@@ -60,8 +60,11 @@
     window.gtag = function () { window.dataLayer.push(arguments); };
     window.gtag('js', new Date());
     window.gtag('config', C.GOOGLE_ADS_ID);
-    window.gtagConv = function (label) {
-      if (label) window.gtag('event', 'conversion', { send_to: C.GOOGLE_ADS_ID + '/' + label });
+    window.gtagConv = function (label, valor) {
+      if (!label) return;
+      var ev = { send_to: C.GOOGLE_ADS_ID + '/' + label };
+      if (valor) { ev.value = valor; ev.currency = 'BRL'; }
+      window.gtag('event', 'conversion', ev);
     };
   }
 

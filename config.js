@@ -22,7 +22,7 @@ window.APP_CONFIG = {
   },
 
   // Google Ads (opcional). Ex.: 'AW-123456789' e o rótulo da conversão de cadastro.
-  GOOGLE_ADS_ID: '',
+  GOOGLE_ADS_ID: 'AW-18616933762',
   GOOGLE_ADS_CONVERSAO_CADASTRO: '',
   GOOGLE_ADS_CONVERSAO_ASSINATURA: ''
 };

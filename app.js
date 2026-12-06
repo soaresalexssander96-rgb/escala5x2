@@ -80,6 +80,7 @@
     show($('auth'), false); show($('tool'), true); show($('acts'), true);
     if (aceiteAgora) { aceiteAgora = false; try { await api('/api/aceite', { versao: VERSAO }); } catch (e) {} }
     window.DADOS_OK = false;
+    window.PRO_VISTO = false; window.PRO = false;
     await carregarPerfil();
     try {
       const d = await fs.collection('empresas').doc(user.uid).get();
@@ -99,6 +100,14 @@
     if (!ac || ac.versao !== VERSAO) { $('tChk').checked = false; msg($('tMsg'), ''); abrir('ovTermos'); }
     else fechar($('ovTermos'));
     const ativo = !!prof.ativo_ate && prof.ativo_ate >= hoje() && prof.status !== 'inadimplente';
+    // conversão de assinatura: só quando o pagamento foi confirmado de verdade
+    let pagando = false; try { pagando = localStorage.getItem('pagando_' + user.uid) === '1'; } catch (e) {}
+    if (ativo && (pagando || window.PRO === false && window.PRO_VISTO)) {
+      const preco = parseFloat(String(window.PROMO_ATIVA ? C.PRECO_PROMO : C.PRECO).replace(',', '.')) || 0;
+      window.gtagConv(C.GOOGLE_ADS_CONVERSAO_ASSINATURA, preco);
+      try { localStorage.removeItem('pagando_' + user.uid); } catch (e) {}
+    }
+    window.PRO_VISTO = true;
     window.PRO = ativo;
     const pill = $('pill');
     if (ativo && prof.status === 'cancelado') { pill.textContent = 'Acesso até ' + dataBR(prof.ativo_ate); pill.className = 'pill'; }
@@ -163,7 +172,7 @@
     try {
       const j = await api('/api/assinar', { nome, documento: doc, telefone: tel });
       if (j.url) {
-        window.gtagConv(C.GOOGLE_ADS_CONVERSAO_ASSINATURA);
+        try { localStorage.setItem('pagando_' + user.uid, '1'); } catch (e) {}
         msg($('pMsg'), 'Abrindo a página de pagamento...');
         location.href = j.url;
       } else { msg($('pMsg'), j.mensagem || 'Não há cobrança em aberto.'); await carregarPerfil(); }
